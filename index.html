@@ -1,0 +1,3125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>1st PUC Chemistry — Pass &amp; Second Class Test Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --ok-tint: color-mix(in srgb, var(--tertiary) 12%, var(--background));
+      --alert-tint: color-mix(in srgb, var(--error) 8%, var(--background));
+      --warn-tint: color-mix(in srgb, var(--data-3) 12%, var(--background));
+
+      /* Shared semantic & focus tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.08;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.12;
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .lede {
+      font-size: 1.08em;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+      display: inline-block;
+    }
+    .label-text {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+    .chem-eq {
+      font-family: var(--font-mono);
+      font-size: 0.94em;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: block;
+      overflow-x: auto;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+    .chem-inline {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--surface-container-low);
+      padding: 0.1em 0.35em;
+      border-radius: var(--space-xs);
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Links & Jump Nav */
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0 var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container);
+      text-decoration: none;
+    }
+
+    /* Buttons */
+    button, input, select, textarea { font-family: inherit; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn[aria-pressed="true"], .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Status cards & chips (Vitals Defining Treatments) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="warn"] { border-left-color: var(--data-3); }
+
+    .wash-band {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .callout[data-status="ok"] {
+      background: var(--ok-tint);
+      border-left-color: var(--tertiary);
+      color: var(--secondary);
+    }
+    .callout[data-status="alert"] {
+      background: var(--alert-tint);
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-tint);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--alert-tint);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warn-tint);
+      color: var(--on-surface);
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 480px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 479px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.2rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    /* Sections */
+    .unit-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Checklist */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover { background: var(--surface-container-low); }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.is-done {
+      background: var(--ok-tint);
+      border-color: var(--tertiary);
+    }
+
+    /* Inputs & Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: block;
+    }
+    .input, .select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+    .select { padding-right: var(--space-xl); }
+    .input:focus-visible, .select:focus-visible {
+      border-color: var(--primary);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Collapsible details (Model Answers) */
+    details.answer-drawer {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.answer-drawer summary {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      list-style: none;
+    }
+    details.answer-drawer summary::-webkit-details-marker { display: none; }
+    details.answer-drawer summary::after {
+      content: 'Show model answer';
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+    details.answer-drawer[open] summary::after {
+      content: 'Hide answer';
+    }
+    .answer-body {
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* SVG Diagram Panels */
+    .diagram-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .range-band {
+      fill: var(--tertiary);
+      fill-opacity: 0.14;
+      stroke: none;
+    }
+    .pass-band {
+      fill: var(--primary);
+      fill-opacity: 0.12;
+      stroke: none;
+    }
+
+    /* Quiz / Practice Arena */
+    .quiz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card[data-result="correct"] { border-left-color: var(--tertiary); }
+    .quiz-card[data-result="wrong"] { border-left-color: var(--error); }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover { background: var(--surface-container); }
+    .option-btn.is-correct {
+      background: var(--ok-tint);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .option-btn.is-wrong {
+      background: var(--alert-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Flashcards */
+    .flashcard {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .flashcard:hover { background: var(--surface-container-low); }
+    .flashcard-back {
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .flashcard.is-flipped .flashcard-back { display: block; }
+
+    /* Media & Studio Hub */
+    .media-box {
+      width: 100%;
+      min-height: 210px;
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      text-align: center;
+      gap: var(--space-sm);
+    }
+    video.studio-video {
+      width: 100%;
+      min-height: 210px;
+      max-height: 320px;
+      border-radius: var(--rounded);
+      background: var(--on-surface);
+      display: block;
+    }
+    audio.studio-audio {
+      width: 100%;
+      min-height: 44px;
+    }
+    .hidden { display: none !important; }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .two-col { grid-template-columns: 1fr; }
+      .section-header { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="page-grid">
+
+      <!-- HEADER & MENTOR BRIEFING -->
+      <header id="mentor-plan">
+        <span class="kicker">Karnataka 1st PUC Chemistry &middot; Units 6, 8, 12 &amp; 13</span>
+        <h1 class="title">Pass &amp; Second Class Test Companion</h1>
+        <p class="lede">
+          Take a steady breath—you do not need to memorize every single page of both textbooks to clear this test comfortably. Focus on the high-yield rules, standard diagrams, and predictable numericals below to lock in a safe <strong>Pass (35%+)</strong> first, then climb smoothly into <strong>Second Class (45&ndash;59%+)</strong>.
+        </p>
+
+        <nav class="jump-nav" aria-label="Study sections">
+          <a class="jump-link" href="#mentor-plan">Readiness Plan</a>
+          <a class="jump-link" href="#unit-6">Unit 6: Thermodynamics</a>
+          <a class="jump-link" href="#unit-8">Unit 8: Redox</a>
+          <a class="jump-link" href="#unit-12">Unit 12: Organic Basics</a>
+          <a class="jump-link" href="#unit-13">Unit 13: Hydrocarbons</a>
+          <a class="jump-link" href="#practice-arena">Practice Arena (24 Qs)</a>
+          <a class="jump-link" href="#revision-hub">Videos &amp; GitHub Hub</a>
+        </nav>
+      </header>
+
+      <!-- LIVE READINESS TRACKER + TARGET RANGE BAND -->
+      <section class="wash-band" aria-labelledby="readiness-heading">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Your Test Readiness Gauge</span>
+            <h2 class="subhead" id="readiness-heading">Track checkpoints and practice drills toward Second Class</h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="exportProgressReport()">Export Progress (.txt)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-top:var(--space-md);">
+          <div class="status-card" id="kpi-card-topics" data-status="info">
+            <div class="label-text">High-Yield Checkpoints</div>
+            <div class="kpi-value" id="kpi-topics-val">0 / 16</div>
+            <div style="color:var(--on-surface-variant); font-size:0.9rem;">4 core score-builders per chapter</div>
+          </div>
+
+          <div class="status-card" id="kpi-card-quiz" data-status="info">
+            <div class="label-text">KSEAB Practice Solved</div>
+            <div class="kpi-value" id="kpi-quiz-val">0 / 24</div>
+            <div style="color:var(--on-surface-variant); font-size:0.9rem;" id="kpi-quiz-caption">Part A MCQs &amp; blanks ready below</div>
+          </div>
+
+          <div class="status-card" id="kpi-card-readiness" data-status="info">
+            <div class="label-text">Projected Test Readiness</div>
+            <div class="kpi-value" id="kpi-readiness-val">0%</div>
+            <div><span class="chip" id="kpi-readiness-chip" data-status="info">Starting Base</span></div>
+          </div>
+        </div>
+
+        <!-- SVG Target Reference-Range Band (Vitals Defining Treatment 5) -->
+        <div class="diagram-panel" style="margin-top:var(--space-md);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <strong style="font-family:var(--font-headline);">Target Reference-Range Meter: Pass (35%) to Second Class (45&ndash;59%+)</strong>
+            <span class="label-text" id="mentor-status-msg">Start by checking off one topic or answering 3 Part-A questions.</span>
+          </div>
+          <svg viewBox="0 0 700 92" width="100%" role="img" aria-label="Readiness meter showing Pass zone 35 to 44 percent and Second Class zone 45 to 59 percent">
+            <!-- Track background -->
+            <rect x="20" y="34" width="660" height="26" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+            <!-- Pass zone 35% to 45% (x = 20 + 0.35*660 = 251 to 20 + 0.45*660 = 317) -->
+            <rect x="251" y="24" width="66" height="46" class="pass-band" />
+            <!-- Second class target zone 45% to 60% (x = 317 to 416) -->
+            <rect x="317" y="24" width="100" height="46" class="range-band" />
+            <!-- Distinction zone 60% to 100% subtle continuation -->
+            <rect x="417" y="24" width="263" height="46" class="range-band" opacity="0.45" />
+
+            <!-- Progress fill bar -->
+            <rect id="readiness-svg-bar" x="20" y="38" width="0" height="18" rx="4" fill="var(--primary)" />
+
+            <!-- Threshold lines -->
+            <line x1="251" y1="20" x2="251" y2="74" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="317" y1="20" x2="317" y2="74" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="417" y1="20" x2="417" y2="74" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <!-- Labels -->
+            <text x="20" y="16" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">0%</text>
+            <text x="251" y="16" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">35% Pass</text>
+            <text x="367" y="16" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">45&ndash;59% Second Class</text>
+            <text x="548" y="16" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">60%+ First Class</text>
+            <text x="680" y="16" text-anchor="end" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">100%</text>
+
+            <!-- Current marker -->
+            <circle id="readiness-svg-dot" cx="20" cy="47" r="7" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+            <text id="readiness-svg-label" x="20" y="88" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Current: 0%</text>
+          </svg>
+        </div>
+
+        <div class="card-grid" style="margin-top:var(--space-md);">
+          <div class="status-card" data-status="info">
+            <span class="chip" data-status="info">Step 1 &middot; Safe Pass (25+ / 70)</span>
+            <p class="prose" style="margin-top:var(--space-sm);">
+              Secure <strong>Part A (1-mark)</strong> and <strong>2-mark definitions</strong> first: Open/Closed/Isolated systems, IUPAC signs, Stock notation, Oxygen exceptions, Lassaigne colours, and Hückel&rsquo;s rule.
+            </p>
+          </div>
+          <div class="status-card" data-status="ok">
+            <span class="chip">Step 2 &middot; Second Class (32&ndash;42+ / 70)</span>
+            <p class="prose" style="margin-top:var(--space-sm);">
+              Add 3 predictable <strong>5-mark packages</strong>: Daniell Cell diagram, Born&ndash;Haber / Gibbs derivation, and formula-plugging numericals (<span class="chem-inline">&Delta;H = &Delta;U + &Delta;n<sub>g</sub>RT</span>, Dumas, Carius Sulphur).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           UNIT 6: CHEMICAL THERMODYNAMICS
+           =================================================================== -->
+      <section class="unit-section" id="unit-6" aria-labelledby="unit6-heading">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Chapter 1 of 4 &middot; Unit 6</span>
+            <h2 class="section-title" id="unit6-heading">Chemical Thermodynamics</h2>
+            <p class="lede">Energy transformations in bulk systems—tracking heat, work, enthalpy, entropy, and whether a reaction happens on its own.</p>
+          </div>
+          <span class="chip">High-Yield 5-Mark Numericals + Derivations</span>
+        </div>
+
+        <div class="callout" data-status="ok">
+          <strong>Mentor Priority:</strong> Even if derivations feel long, always lock in the <strong>IUPAC sign conventions</strong> (<span class="chem-inline">+w</span> on system, <span class="chem-inline">&minus;w</span> by system) and the unit rule (<span class="chem-inline">R = 8.314 &times; 10<sup>&minus;3</sup> kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span>). Those two rules alone save 4&ndash;6 marks.
+        </div>
+
+        <!-- Checkpoints -->
+        <div class="wash-band">
+          <div class="label-text" style="margin-bottom:var(--space-sm);">Unit 6 Score-Builder Checkpoints</div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u6-1" onchange="toggleTopic(this)">
+              <span><strong>Systems &amp; Properties:</strong> Open, closed, isolated; extensive vs. intensive (molar = intensive).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u6-2" onchange="toggleTopic(this)">
+              <span><strong>First Law &amp; Signs:</strong> <span class="chem-inline">&Delta;U = q + w</span>, <span class="chem-inline">w = &minus;p<sub>ex</sub>&Delta;V</span>, isothermal <span class="chem-inline">w<sub>rev</sub></span>.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u6-3" onchange="toggleTopic(this)">
+              <span><strong>Enthalpy &amp; Heat Capacity:</strong> <span class="chem-inline">&Delta;H = &Delta;U + &Delta;n<sub>g</sub>RT</span> and <span class="chem-inline">C<sub>p</sub> &minus; C<sub>V</sub> = R</span>.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u6-4" onchange="toggleTopic(this)">
+              <span><strong>Hess, Born&ndash;Haber &amp; Gibbs:</strong> <span class="chem-inline">&Delta;G = &Delta;H &minus; T&Delta;S &lt; 0</span> &amp; <span class="chem-inline">&Delta;<sub>r</sub>G<sup>&ominus;</sup> = &minus;2.303 RT log K</span>.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Systems & Extensive/Intensive SVG + Core Breakdown -->
+        <div class="two-col">
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="status-card" data-status="info">
+              <h3 class="subhead">2.1 Systems, State Functions &amp; Properties</h3>
+              <ul style="margin:var(--space-sm) 0 0 0; padding-left:1.2rem;">
+                <li><strong>Open System:</strong> Exchanges both <strong>matter and energy</strong> (open beaker).</li>
+                <li><strong>Closed System:</strong> Exchanges <strong>energy only</strong>, no matter (sealed copper/steel vessel).</li>
+                <li><strong>Isolated System:</strong> Exchanges <strong>neither energy nor matter</strong> (thermos flask).</li>
+                <li><strong>State Functions:</strong> Depend only on initial &amp; final states (<span class="chem-inline">p, V, T, U, H, S, G</span>). <strong>Path functions:</strong> <span class="chem-inline">q</span> and <span class="chem-inline">w</span>.</li>
+                <li><strong>Extensive vs. Intensive:</strong> Extensive depends on quantity (<span class="chem-inline">m, V, U, H, C</span>). Intensive does not (<span class="chem-inline">T, p, density</span>, and any molar property <span class="chem-inline">&chi;<sub>m</sub> = &chi;/n</span>).</li>
+              </ul>
+            </div>
+
+            <div class="status-card" data-status="info">
+              <h3 class="subhead">2.2 First Law, Work &amp; Enthalpy</h3>
+              <p class="prose" style="margin-top:var(--space-xs);">
+                <strong>First Law:</strong> Energy of an isolated system is constant (<span class="chem-inline">&Delta;U = q + w</span>). Adiabatic (<span class="chem-inline">q = 0</span>) gives <span class="chem-inline">&Delta;U = w<sub>ad</sub></span>. Free expansion into vacuum (<span class="chem-inline">p<sub>ex</sub> = 0</span>) gives <span class="chem-inline">w = 0</span> (isothermal ideal gas: <span class="chem-inline">q = 0, &Delta;U = 0</span>).
+              </p>
+              <span class="chem-eq">w<sub>irrev</sub> = &minus;p<sub>ex</sub>(V<sub>f</sub> &minus; V<sub>i</sub>) &nbsp;|&nbsp; w<sub>rev</sub> = &minus;2.303 nRT log(V<sub>f</sub> / V<sub>i</sub>)</span>
+              <span class="chem-eq">H = U + pV &nbsp;|&nbsp; &Delta;H = q<sub>p</sub> &nbsp;|&nbsp; &Delta;H = &Delta;U + &Delta;n<sub>g</sub>RT</span>
+              <p class="prose" style="font-size:0.95rem; color:var(--on-surface-variant);">
+                Exothermic: <span class="chem-inline">&Delta;H &lt; 0</span> (heat evolved). Endothermic: <span class="chem-inline">&Delta;H &gt; 0</span> (heat absorbed). Bomb calorimeter measures <span class="chem-inline">&Delta;U = q<sub>V</sub></span> at constant volume.
+              </p>
+            </div>
+          </div>
+
+          <!-- Mental Picture SVG: Systems & Partition -->
+          <div class="diagram-panel">
+            <div class="label-text">Mental Picture &middot; Fig. 6.2 &amp; 6.6</div>
+            <svg viewBox="0 0 420 275" width="100%" role="img" aria-label="Open, closed, and isolated system beakers plus extensive vs intensive partition diagram">
+              <!-- Open System -->
+              <rect x="14" y="34" width="112" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <line x1="14" y1="34" x2="126" y2="34" stroke="var(--background)" stroke-width="4" />
+              <text x="70" y="20" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Open</text>
+              <path d="M52 14 L52 54 M46 46 L52 54 L58 46" fill="none" stroke="var(--tertiary)" stroke-width="2" />
+              <path d="M88 54 L88 14 M82 22 L88 14 L94 22" fill="none" stroke="var(--data-3)" stroke-width="2" />
+              <text x="70" y="88" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="var(--on-surface-variant)">Matter + Energy</text>
+              <text x="70" y="106" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="var(--on-surface-variant)">cross boundary</text>
+
+              <!-- Closed System -->
+              <rect x="154" y="34" width="112" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2" />
+              <rect x="150" y="28" width="120" height="8" rx="2" fill="var(--primary)" />
+              <text x="210" y="20" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Closed</text>
+              <path d="M210 64 L210 104 M204 96 L210 104 L216 96" fill="none" stroke="var(--data-3)" stroke-width="2" />
+              <path d="M276 80 L254 80 M261 74 L254 80 L261 86" fill="none" stroke="var(--data-3)" stroke-width="2" />
+              <text x="210" y="54" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="var(--on-surface-variant)">No matter</text>
+              <text x="210" y="118" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="var(--on-surface-variant)">Energy only</text>
+
+              <!-- Isolated System -->
+              <rect x="294" y="34" width="112" height="92" rx="6" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="6" />
+              <text x="350" y="20" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Isolated</text>
+              <text x="350" y="76" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Insulated Wall</text>
+              <text x="350" y="96" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="var(--on-surface-variant)">No matter, no heat</text>
+
+              <!-- Extensive vs Intensive Box -->
+              <rect x="14" y="156" width="392" height="104" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <line x1="210" y1="156" x2="210" y2="260" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4" />
+              <text x="210" y="148" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">Partition test: cut gas box (V, T) in half</text>
+              <text x="112" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="var(--on-surface)">V/2, n/2, U/2</text>
+              <text x="112" y="216" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="var(--primary)">Halved = Extensive</text>
+              <text x="308" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="var(--secondary)">T, p, &rho; unchanged</text>
+              <text x="308" y="216" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="var(--secondary)">Unchanged = Intensive</text>
+              <text x="210" y="244" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="var(--on-surface-variant)">Any molar ratio &chi; / n (like Vm or Cm) is Intensive</text>
+            </svg>
+            <p class="diagram-caption">Quick memory test: If cutting a system in half halves the value, it is <strong>extensive</strong>; if it stays the same, it is <strong>intensive</strong>.</p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE TOOL 1: GIBBS SPONTANEITY & UNIT-TRAP LAB -->
+        <div class="wash-band">
+          <span class="kicker">Interactive Lab &middot; Beat the kJ / J Trap</span>
+          <h3 class="subhead">Gibbs Spontaneity Explorer (<span class="chem-inline">&Delta;G = &Delta;H &minus; T&Delta;S</span>)</h3>
+          <p class="prose" style="margin-top:var(--space-xs); color:var(--on-surface-variant);">
+            Slide or type values below—notice how <span class="chem-inline">&Delta;S</span> in <span class="chem-inline">J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span> is converted by <span class="chem-inline">&times; 10<sup>&minus;3</sup></span> into <span class="chem-inline">kJ</span> before subtracting. Try the textbook presets to verify!
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadThermoPreset(400, 200, 2000)">Preset: 2A + B &rarr; C (2000 K)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadThermoPreset(400, 200, 2500)">Preset: Above 2000 K (2500 K)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadThermoPreset(33.2, 120, 298)">Preset: Endothermic + High Disorder</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadThermoPreset(-92.4, -198, 298)">Preset: Exothermic + Negative &Delta;S</button>
+          </div>
+
+          <div class="card-grid" style="margin-top:var(--space-md);">
+            <div class="status-card" data-status="info">
+              <label class="field-label" for="thermo-dh-num">Enthalpy Change &Delta;H (kJ mol<sup>&minus;1</sup>)</label>
+              <input type="range" id="thermo-dh-slider" min="-500" max="500" step="1" value="400" oninput="syncDhFromSlider(this.value)">
+              <input type="number" class="input tabular" id="thermo-dh-num" value="400" step="0.1" oninput="syncDhFromNumber(this.value)">
+            </div>
+
+            <div class="status-card" data-status="info">
+              <label class="field-label" for="thermo-ds-num">Entropy Change &Delta;S (J K<sup>&minus;1</sup> mol<sup>&minus;1</sup>)</label>
+              <input type="range" id="thermo-ds-slider" min="-300" max="300" step="1" value="200" oninput="syncDsFromSlider(this.value)">
+              <input type="number" class="input tabular" id="thermo-ds-num" value="200" step="1" oninput="syncDsFromNumber(this.value)">
+            </div>
+
+            <div class="status-card" data-status="info">
+              <label class="field-label" for="thermo-t-num">Temperature T (K)</label>
+              <input type="range" id="thermo-t-slider" min="100" max="3000" step="10" value="2000" oninput="syncTFromSlider(this.value)">
+              <input type="number" class="input tabular" id="thermo-t-num" value="2000" min="1" step="1" oninput="syncTFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="status-card" id="thermo-result-card" data-status="info" style="margin-top:var(--space-md);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <div>
+                <div class="label-text">Calculated Gibbs Energy Change</div>
+                <div class="kpi-value" id="thermo-dg-out">0.00 kJ mol<sup>&minus;1</sup></div>
+              </div>
+              <span class="chip" id="thermo-verdict-chip" data-status="info">At Equilibrium (&Delta;G = 0)</span>
+            </div>
+            <p class="mono" id="thermo-math-steps" style="margin:var(--space-sm) 0 0 0; font-size:0.9rem; color:var(--on-surface-variant);">
+              &Delta;S = 200 J = 0.200 kJ K&minus;1 mol&minus;1 &rarr; &Delta;G = 400 &minus; (2000 &times; 0.200) = 0.00 kJ mol&minus;1
+            </p>
+          </div>
+        </div>
+
+        <!-- Born-Haber Ladder SVG + Spontaneity & Hess -->
+        <div class="two-col">
+          <div class="diagram-panel">
+            <div class="label-text">Fig. 6.9 &middot; Born&ndash;Haber Energy Ladder for NaCl(s)</div>
+            <svg viewBox="0 0 430 280" width="100%" role="img" aria-label="Born-Haber energy ladder for sodium chloride showing sublimation, ionization, dissociation, electron gain, and lattice enthalpy">
+              <!-- Base level: Na(s) + 1/2 Cl2(g) -->
+              <line x1="25" y1="150" x2="175" y2="150" stroke="var(--on-surface)" stroke-width="2" />
+              <text x="25" y="142" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">Na(s) + 1/2 Cl2(g)</text>
+
+              <!-- Step 1: Sublimation +108.4 -->
+              <path d="M55 150 L55 112" stroke="var(--primary)" stroke-width="2" />
+              <polygon points="55,107 51,115 59,115" fill="var(--primary)" />
+              <line x1="25" y1="106" x2="175" y2="106" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="64" y="130" font-family="Figtree, sans-serif" font-size="10.5" font-weight="600" fill="var(--on-primary-container)">1. Sub: +108.4</text>
+
+              <!-- Step 2: Dissociation +121 -->
+              <path d="M55 106 L55 72" stroke="var(--primary)" stroke-width="2" />
+              <polygon points="55,67 51,75 59,75" fill="var(--primary)" />
+              <line x1="25" y1="66" x2="210" y2="66" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="64" y="88" font-family="Figtree, sans-serif" font-size="10.5" font-weight="600" fill="var(--on-primary-container)">2. 1/2 Bond Diss: +121</text>
+
+              <!-- Step 3: Ionization +496 -->
+              <path d="M135 66 L135 28" stroke="var(--primary)" stroke-width="2" />
+              <polygon points="135,23 131,31 139,31" fill="var(--primary)" />
+              <line x1="110" y1="22" x2="395" y2="22" stroke="var(--on-surface)" stroke-width="2" />
+              <text x="252" y="15" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">Na+(g) + Cl(g) + e-</text>
+              <text x="144" y="47" font-family="Figtree, sans-serif" font-size="10.5" font-weight="600" fill="var(--on-primary-container)">3. IE: +496</text>
+
+              <!-- Step 4: Electron gain -348.6 -->
+              <path d="M320 22 L320 96" stroke="var(--tertiary)" stroke-width="2" />
+              <polygon points="320,101 316,93 324,93" fill="var(--tertiary)" />
+              <line x1="230" y1="102" x2="405" y2="102" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="318" y="96" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">Na+(g) + Cl-(g)</text>
+              <text x="328" y="62" font-family="Figtree, sans-serif" font-size="10.5" font-weight="600" fill="var(--secondary)">4. EGE: &minus;348.6</text>
+
+              <!-- Direct Formation arrow: -411.2 -->
+              <path d="M135 150 L135 236" stroke="var(--data-3)" stroke-width="2" />
+              <polygon points="135,241 131,233 139,233" fill="var(--data-3)" />
+              <text x="144" y="200" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700" fill="var(--on-surface)">&Delta;fH&ominus; = &minus;411.2</text>
+
+              <!-- Lattice formation arrow -->
+              <path d="M320 102 L320 236" stroke="var(--tertiary)" stroke-width="2.5" />
+              <polygon points="320,241 316,233 324,233" fill="var(--tertiary)" />
+              <text x="328" y="176" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700" fill="var(--secondary)">5. &minus;&Delta;latticeH&ominus;</text>
+              <text x="328" y="192" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--secondary)">(&minus;788 kJ/mol)</text>
+
+              <!-- Bottom: NaCl(s) -->
+              <line x1="80" y1="242" x2="395" y2="242" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="235" y="264" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">Na+Cl-(s) &rarr; &Delta;latticeH&ominus; = +788 kJ mol-1</text>
+            </svg>
+            <p class="diagram-caption">By Hess&rsquo;s Law, direct formation (<span class="chem-inline">&minus;411.2</span>) equals the sum of all 5 indirect steps, giving <span class="chem-inline">&Delta;<sub>lattice</sub>H<sup>&ominus;</sup> = +788 kJ mol<sup>&minus;1</sup></span>.</p>
+          </div>
+
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="status-card" data-status="info">
+              <h3 class="subhead">2.4 &amp; 2.5 Hess&rsquo;s Law, Entropy &amp; Spontaneity</h3>
+              <ul style="margin:var(--space-xs) 0 0 0; padding-left:1.2rem;">
+                <li><strong>Standard Enthalpy of Formation (<span class="chem-inline">&Delta;<sub>f</sub>H<sup>&ominus;</sup></span>):</strong> Formation of 1 mol compound from elements in reference states (<span class="chem-inline">C<sub>graphite</sub>, H<sub>2</sub>(g), O<sub>2</sub>(g), S<sub>rhombic</sub></span>; element reference <span class="chem-inline">&Delta;<sub>f</sub>H<sup>&ominus;</sup> = 0</span>).</li>
+                <li><strong>Hess&rsquo;s Law:</strong> Total reaction enthalpy is identical whether in one step or several (<span class="chem-inline">&Delta;<sub>r</sub>H = &Sigma;&Delta;<sub>r</sub>H<sub>steps</sub></span>).</li>
+                <li><strong>Entropy (<span class="chem-inline">S</span>):</strong> Measure of disorder (<span class="chem-inline">Solid &lt; Liquid &lt; Gas</span>); <span class="chem-inline">&Delta;S = q<sub>rev</sub>/T</span>.</li>
+                <li><strong>2nd Law:</strong> Spontaneous process increases total universe entropy (<span class="chem-inline">&Delta;S<sub>total</sub> = &Delta;S<sub>sys</sub> + &Delta;S<sub>surr</sub> &gt; 0</span>).</li>
+                <li><strong>3rd Law:</strong> Entropy of a pure crystalline substance approaches <strong>zero at 0 K</strong>.</li>
+              </ul>
+            </div>
+
+            <!-- Exam Traps -->
+            <div class="status-card" data-status="alert">
+              <span class="chip" data-status="alert">4 Common Unit 6 Exam Traps</span>
+              <ul style="margin:var(--space-sm) 0 0 0; padding-left:1.2rem; font-size:0.95rem;">
+                <li><strong>IUPAC vs Physics sign of <span class="chem-inline">w</span>:</strong> Chemistry uses <span class="chem-inline">&Delta;U = q + w</span> (+w compression, &minus;w expansion).</li>
+                <li><strong>Mixing kJ and J:</strong> Always multiply <span class="chem-inline">R = 8.314</span> or <span class="chem-inline">&Delta;S</span> by <span class="chem-inline">10<sup>&minus;3</sup></span> before combining with <span class="chem-inline">&Delta;H</span> in kJ!</li>
+                <li><strong>Counting <span class="chem-inline">&Delta;n<sub>g</sub></span>:</strong> Count <strong>ONLY gaseous <span class="chem-inline">(g)</span></strong> products minus gaseous reactants—ignore <span class="chem-inline">(s)</span> and <span class="chem-inline">(l)</span>.</li>
+                <li><strong>Bond Enthalpy reversal:</strong> Formation uses <em>Products &minus; Reactants</em>, but <strong>Bond Enthalpies use Reactants &minus; Products</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Concept / Law</th>
+                <th>Formula</th>
+                <th>SI Units &amp; Watch-Outs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>First Law &amp; P&ndash;V Work</strong></td>
+                <td class="mono">&Delta;U = q + w; w<sub>irrev</sub> = &minus;p<sub>ex</sub>&Delta;V; w<sub>rev</sub> = &minus;2.303 nRT log(V<sub>f</sub>/V<sub>i</sub>)</td>
+                <td class="tabular">U, q, w in J; R = 8.314 J K<sup>&minus;1</sup> mol<sup>&minus;1</sup></td>
+              </tr>
+              <tr>
+                <td><strong>Enthalpy &amp; Heat Capacity</strong></td>
+                <td class="mono">&Delta;H = &Delta;U + &Delta;n<sub>g</sub>RT; q = C&Delta;T; C<sub>p</sub> &minus; C<sub>V</sub> = R</td>
+                <td>Count gases only in &Delta;n<sub>g</sub></td>
+              </tr>
+              <tr>
+                <td><strong>Reaction &amp; Bond Enthalpy</strong></td>
+                <td class="mono">&Delta;<sub>r</sub>H<sup>&ominus;</sup> = &Sigma;&Delta;<sub>f</sub>H<sup>&ominus;</sup>(P) &minus; &Sigma;&Delta;<sub>f</sub>H<sup>&ominus;</sup>(R) &nbsp;|&nbsp; &Sigma;BE(R) &minus; &Sigma;BE(P)</td>
+                <td>BE formula applies to gaseous species</td>
+              </tr>
+              <tr>
+                <td><strong>Enthalpy of Solution</strong></td>
+                <td class="mono">&Delta;<sub>sol</sub>H<sup>&ominus;</sup> = &Delta;<sub>lattice</sub>H<sup>&ominus;</sup> + &Delta;<sub>hyd</sub>H<sup>&ominus;</sup></td>
+                <td>Lattice &gt; 0, Hydration &lt; 0 (kJ mol<sup>&minus;1</sup>)</td>
+              </tr>
+              <tr>
+                <td><strong>Gibbs &amp; Equilibrium</strong></td>
+                <td class="mono">&Delta;G = &Delta;H &minus; T&Delta;S; &Delta;<sub>r</sub>G<sup>&ominus;</sup> = &minus;2.303 RT log K</td>
+                <td>&Delta;G &lt; 0 spontaneous; &Delta;G = 0 equilibrium</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible KSEAB Model Answers -->
+        <div style="display:grid; gap:var(--space-sm);">
+          <details class="answer-drawer">
+            <summary>3-Mark Derivation: Prove C<sub>p</sub> &minus; C<sub>V</sub> = R for 1 mol of ideal gas</summary>
+            <div class="answer-body">
+              <p class="prose">At constant volume: <span class="chem-inline">q<sub>V</sub> = C<sub>V</sub>&Delta;T = &Delta;U</span>. At constant pressure: <span class="chem-inline">q<sub>p</sub> = C<sub>p</sub>&Delta;T = &Delta;H</span>.</p>
+              <p class="prose">For 1 mol ideal gas (<span class="chem-inline">pV = RT</span>): <span class="chem-inline">&Delta;H = &Delta;U + &Delta;(pV) = &Delta;U + R&Delta;T</span>.</p>
+              <p class="prose">Substituting gives <span class="chem-inline">C<sub>p</sub>&Delta;T = C<sub>V</sub>&Delta;T + R&Delta;T &rArr; <strong>C<sub>p</sub> &minus; C<sub>V</sub> = R</strong></span>.</p>
+            </div>
+          </details>
+
+          <details class="answer-drawer">
+            <summary>5-Mark Derivation: Gibbs Spontaneity (&Delta;G = &Delta;H &minus; T&Delta;S &lt; 0) &amp; Equilibrium K</summary>
+            <div class="answer-body">
+              <p class="prose">By definition, <span class="chem-inline">G = H &minus; TS</span>. At constant T: <span class="chem-inline">&Delta;G<sub>sys</sub> = &Delta;H<sub>sys</sub> &minus; T&Delta;S<sub>sys</sub></span>.</p>
+              <p class="prose">Total entropy change: <span class="chem-inline">&Delta;S<sub>total</sub> = &Delta;S<sub>sys</sub> + &Delta;S<sub>surr</sub></span>. At constant p and T, <span class="chem-inline">&Delta;S<sub>surr</sub> = &minus;&Delta;H<sub>sys</sub>/T</span>.</p>
+              <p class="prose">Multiply by T: <span class="chem-inline">T&Delta;S<sub>total</sub> = T&Delta;S<sub>sys</sub> &minus; &Delta;H<sub>sys</sub> = &minus;&Delta;G<sub>sys</sub></span>. For spontaneity (<span class="chem-inline">&Delta;S<sub>total</sub> &gt; 0</span>), we need <span class="chem-inline"><strong>&Delta;G &lt; 0</strong></span>.</p>
+              <p class="prose">At equilibrium (<span class="chem-inline">&Delta;<sub>r</sub>G = 0</span>): <span class="chem-inline"><strong>&Delta;<sub>r</sub>G<sup>&ominus;</sup> = &minus;RT ln K = &minus;2.303 RT log K</strong></span>.</p>
+            </div>
+          </details>
+
+          <details class="answer-drawer">
+            <summary>5-Mark Numericals: Problem 6.5 (Water Vapourisation) &amp; Problem 6.6 (Bomb Calorimeter)</summary>
+            <div class="answer-body">
+              <p class="prose"><strong>Problem 6.5:</strong> <span class="chem-inline">H<sub>2</sub>O(l) &rarr; H<sub>2</sub>O(g)</span>, <span class="chem-inline">&Delta;H = 41.00 kJ/mol</span>, <span class="chem-inline">T = 373 K</span>, <span class="chem-inline">&Delta;n<sub>g</sub> = 1 &minus; 0 = 1</span>, <span class="chem-inline">R = 8.3 &times; 10<sup>&minus;3</sup> kJ K<sup>&minus;1</sup> mol<sup>&minus;1</sup></span>.</p>
+              <span class="chem-eq">&Delta;U = &Delta;H &minus; &Delta;n<sub>g</sub>RT = 41.00 &minus; (1)(8.3 &times; 10<sup>&minus;3</sup>)(373) = 41.00 &minus; 3.096 = <strong>37.904 kJ mol<sup>&minus;1</sup></strong></span>
+              <p class="prose"><strong>Problem 6.6:</strong> 1 g graphite burnt in bomb calorimeter (<span class="chem-inline">C<sub>V</sub> = 20.7 kJ/K</span>, <span class="chem-inline">&Delta;T = 1 K</span>): <span class="chem-inline">q = &minus;20.7 kJ</span> per 1 g. For 1 mol (12.0 g C): <span class="chem-inline">&Delta;U = 12.0 &times; (&minus;20.7) = &minus;2.48 &times; 10<sup>2</sup> kJ/mol</span>. Since <span class="chem-inline">C(s) + O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g)</span> has <span class="chem-inline">&Delta;n<sub>g</sub> = 1 &minus; 1 = 0</span>, <span class="chem-inline"><strong>&Delta;H = &Delta;U = &minus;2.48 &times; 10<sup>2</sup> kJ mol<sup>&minus;1</sup></strong></span>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           UNIT 8: REDOX REACTIONS
+           =================================================================== -->
+      <section class="unit-section" id="unit-8" aria-labelledby="unit8-heading">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Chapter 2 of 4 &middot; Unit 8</span>
+            <h2 class="section-title" id="unit8-heading">Redox Reactions</h2>
+            <p class="lede">Tracking electron transfer through oxidation numbers, Stock notation, disproportionation, ionic equation balancing, and the Daniell cell.</p>
+          </div>
+          <span class="chip">Guaranteed 5-Mark Daniell Cell + Balancer</span>
+        </div>
+
+        <div class="callout" data-status="ok">
+          <strong>Mentor Priority:</strong> Memorize the <strong>4 oxygen exceptions</strong> (<span class="chem-inline">H<sub>2</sub>O<sub>2</sub> = &minus;1</span>, <span class="chem-inline">KO<sub>2</sub> = &minus;1/2</span>, <span class="chem-inline">OF<sub>2</sub> = +2</span>, <span class="chem-inline">O<sub>2</sub>F<sub>2</sub> = +1</span>) and practice drawing the <strong>Daniell Cell</strong> once on paper—these appear in almost every 1st PUC question paper.
+        </div>
+
+        <!-- Checkpoints -->
+        <div class="wash-band">
+          <div class="label-text" style="margin-bottom:var(--space-sm);">Unit 8 Score-Builder Checkpoints</div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u8-1" onchange="toggleTopic(this)">
+              <span><strong>OIL RIG &amp; Competitive Transfer:</strong> Oxidation = loss of e<sup>&minus;</sup> / &uarr; O.N.; order <span class="chem-inline">Zn &gt; Cu &gt; Ag</span>.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u8-2" onchange="toggleTopic(this)">
+              <span><strong>O.N. Exceptions &amp; Stock Notation:</strong> Peroxides, superoxides, hydrides, and Roman numerals (<span class="chem-inline">HAu(III)Cl<sub>4</sub></span>).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u8-3" onchange="toggleTopic(this)">
+              <span><strong>Types &amp; Disproportionation:</strong> Why <span class="chem-inline">F<sub>2</sub></span> &amp; <span class="chem-inline">ClO<sub>4</sub><sup>&minus;</sup></span> never disproportionate; <span class="chem-inline">CaCO<sub>3</sub></span> non-redox.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u8-4" onchange="toggleTopic(this)">
+              <span><strong>Balancing &amp; Daniell Cell:</strong> Acidic/basic equation steps + Anode (&minus;, Zn) &rarr; Cathode (+, Cu).</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Daniell Cell SVG + Oxidation Number Explorer -->
+        <div class="two-col">
+          <div class="diagram-panel">
+            <div class="label-text">Fig. 8.3 &middot; Daniell Cell (5-Mark Must-Draw Diagram)</div>
+            <svg viewBox="0 0 430 260" width="100%" role="img" aria-label="Daniell cell diagram showing zinc anode in ZnSO4, copper cathode in CuSO4, salt bridge, and electron vs current flow">
+              <!-- External circuit & switch -->
+              <polyline points="85,78 85,26 345,26 345,78" fill="none" stroke="var(--on-surface)" stroke-width="2" />
+              <circle cx="215" cy="26" r="14" fill="var(--background)" stroke="var(--primary)" stroke-width="2" />
+              <text x="215" y="30" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="800" fill="var(--primary)">V</text>
+              <!-- Electron flow arrow -->
+              <path d="M125 18 L175 18 M169 13 L175 18 L169 23" fill="none" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="150" y="12" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700" fill="var(--secondary)">e&minus; flow</text>
+              <!-- Current flow arrow -->
+              <path d="M305 18 L255 18 M261 13 L255 18 L261 23" fill="none" stroke="var(--data-3)" stroke-width="2" />
+              <text x="280" y="12" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700" fill="var(--on-surface)">Current</text>
+
+              <!-- Left Beaker: ZnSO4 -->
+              <rect x="35" y="100" width="140" height="120" rx="6" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2" />
+              <rect x="37" y="132" width="136" height="86" fill="var(--primary-container)" opacity="0.65" />
+              <rect x="74" y="76" width="22" height="118" rx="2" fill="var(--outline)" />
+              <text x="85" y="70" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="800" fill="var(--error)">Anode (&minus;)</text>
+              <text x="85" y="140" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--background)">Zn</text>
+              <text x="105" y="208" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--on-surface)">ZnSO4(aq)</text>
+              <text x="105" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--on-surface)">Zn &rarr; Zn2+ + 2e-</text>
+
+              <!-- Right Beaker: CuSO4 -->
+              <rect x="255" y="100" width="140" height="120" rx="6" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2" />
+              <rect x="257" y="132" width="136" height="86" fill="var(--surface-container-high)" />
+              <rect x="334" y="76" width="22" height="118" rx="2" fill="var(--data-3)" />
+              <text x="345" y="70" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="800" fill="var(--secondary)">Cathode (+)</text>
+              <text x="345" y="140" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--background)">Cu</text>
+              <text x="325" y="208" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--on-surface)">CuSO4(aq)</text>
+              <text x="325" y="238" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--secondary)">Cu2+ + 2e- &rarr; Cu</text>
+
+              <!-- Salt Bridge -->
+              <path d="M148 168 L148 92 Q148 76 164 76 L266 76 Q282 76 282 92 L282 168" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" />
+              <path d="M148 168 L148 92 Q148 76 164 76 L266 76 Q282 76 282 92 L282 168" fill="none" stroke="var(--background)" stroke-width="9" stroke-linecap="round" />
+              <text x="215" y="79" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary-container)">Salt Bridge (KCl)</text>
+            </svg>
+            <p class="diagram-caption">Cell notation: <span class="chem-inline">Zn<sup>2+</sup>/Zn || Cu<sup>2+</sup>/Cu</span>. Remember: <strong>LOAN</strong> = Left, Oxidation, Anode, Negative.</p>
+          </div>
+
+          <!-- INTERACTIVE TOOL 2A: O.N. & Stock Notation Explorer -->
+          <div class="wash-band">
+            <span class="kicker">Interactive Lookup &middot; O.N. Rules &amp; Exceptions</span>
+            <h3 class="subhead">Tap any compound to inspect its Oxidation Number &amp; Stock Notation</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-sm);" id="on-compound-btns">
+              <button type="button" class="btn btn-ghost btn-sm is-active" onclick="selectOnCompound('h2o2', this)">H<sub>2</sub>O<sub>2</sub></button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="selectOnCompound('ko2', this)">KO<sub>2</sub></button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="selectOnCompound('of2', this)">OF<sub>2</sub></button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="selectOnCompound('nah', this)">NaH</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="selectOnCompound('haucl4', this)">HAuCl<sub>4</sub></button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="selectOnCompound('fe2o3', this)">Fe<sub>2</sub>O<sub>3</sub></button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="selectOnCompound('c3o2', this)">C<sub>3</sub>O<sub>2</sub></button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="selectOnCompound('s4o6', this)">S<sub>4</sub>O<sub>6</sub><sup>2&minus;</sup></button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="selectOnCompound('clo4', this)">ClO<sub>4</sub><sup>&minus;</sup></button>
+            </div>
+            <div class="status-card" id="on-detail-card" data-status="info" style="margin-top:var(--space-md);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+                <strong id="on-title" style="font-family:var(--font-headline); font-size:1.1rem;">Hydrogen Peroxide (H2O2)</strong>
+                <span class="chip" id="on-badge" data-status="alert">Oxygen Exception</span>
+              </div>
+              <p class="mono" id="on-calc" style="margin:var(--space-sm) 0 0 0; font-size:0.92rem;">2(+1) + 2(x) = 0 &rArr; x = &minus;1</p>
+              <p class="prose" id="on-note" style="margin-top:var(--space-xs); color:var(--on-surface-variant);">
+                In peroxides (O&ndash;O single bond), oxygen is assigned <strong>&minus;1</strong> instead of &minus;2. It also acts as both oxidant and reductant during disproportionation.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE TOOL 2B: STEP-BY-STEP REDOX BALANCER WALKTHROUGH -->
+        <div class="wash-band">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <div>
+              <span class="kicker">Interactive Walkthrough &middot; Guaranteed 5-Mark Skill</span>
+              <h3 class="subhead">Step-by-Step Redox Equation Balancer</h3>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-secondary btn-sm is-active" id="bal-mode-acidic" onclick="setBalancerMode('acidic')">Acidic: Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup> + SO<sub>3</sub><sup>2&minus;</sup></button>
+              <button type="button" class="btn btn-secondary btn-sm" id="bal-mode-basic" onclick="setBalancerMode('basic')">Basic: MnO<sub>4</sub><sup>&minus;</sup> + I<sup>&minus;</sup></button>
+            </div>
+          </div>
+
+          <div class="status-card" style="margin-top:var(--space-md);" data-status="info">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <span class="chip" id="bal-step-chip" data-status="info">Step 1 of 5</span>
+              <div style="display:flex; gap:var(--space-sm);">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="stepBalancer(-1)">Previous Step</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="stepBalancer(1)">Next Step</button>
+              </div>
+            </div>
+            <h4 class="subhead" id="bal-step-title" style="margin-top:var(--space-sm);">1. Write skeletal equation &amp; assign oxidation numbers</h4>
+            <span class="chem-eq" id="bal-step-eq">Cr2O7^2&minus;(aq) + SO3^2&minus;(aq) &rarr; Cr^3+(aq) + SO4^2&minus;(aq)</span>
+            <p class="prose" id="bal-step-explain" style="color:var(--on-surface-variant);">Cr changes from +6 to +3 (decrease of 3 per Cr, so 6 total for 2 Cr). S changes from +4 to +6 (increase of 2).</p>
+          </div>
+        </div>
+
+        <!-- Types + Traps -->
+        <div class="card-grid">
+          <div class="status-card" data-status="info">
+            <h3 class="subhead">4 Types of Redox Reactions</h3>
+            <ul style="margin:var(--space-sm) 0 0 0; padding-left:1.2rem;">
+              <li><strong>Combination (<span class="chem-inline">A + B &rarr; C</span>):</strong> At least one reactant must be elemental (<span class="chem-inline">C + O<sub>2</sub> &rarr; CO<sub>2</sub></span>).</li>
+              <li><strong>Decomposition:</strong> At least one product must be elemental (<span class="chem-inline">2KClO<sub>3</sub> &rarr; 2KCl + 3O<sub>2</sub></span>). <em>Trap: <span class="chem-inline">CaCO<sub>3</sub> &rarr; CaO + CO<sub>2</sub></span> is NOT redox!</em></li>
+              <li><strong>Displacement:</strong> Halogen oxidising power <span class="chem-inline">F<sub>2</sub> &gt; Cl<sub>2</sub> &gt; Br<sub>2</sub> &gt; I<sub>2</sub></span> (Layer Test: <span class="chem-inline">Cl<sub>2</sub> + 2Br<sup>&minus;</sup> &rarr; 2Cl<sup>&minus;</sup> + Br<sub>2</sub></span>).</li>
+              <li><strong>Disproportionation:</strong> Intermediate state goes both up &amp; down (<span class="chem-inline">2H<sub>2</sub>O<sub>2</sub> &rarr; 2H<sub>2</sub>O + O<sub>2</sub></span>). Needs &ge; 3 O.N. states.</li>
+            </ul>
+          </div>
+
+          <div class="status-card" data-status="alert">
+            <span class="chip" data-status="alert">Common Unit 8 Exam Traps</span>
+            <ul style="margin:var(--space-sm) 0 0 0; padding-left:1.2rem; font-size:0.95rem;">
+              <li><strong>Fluorine never disproportionates:</strong> It is the most electronegative element, so it can only have <span class="chem-inline">&minus;1</span> (never positive O.N.).</li>
+              <li><strong>Fractional O.N. is an average:</strong> In <span class="chem-inline">C<sub>3</sub>O<sub>2</sub></span> (<span class="chem-inline">4/3</span>), terminal C = <span class="chem-inline">+2</span> and central C* = <span class="chem-inline">0</span>.</li>
+              <li><strong>Balancing main atom first:</strong> Always write <span class="chem-inline">2Cr<sup>3+</sup></span> or <span class="chem-inline">2I<sup>&minus;</sup> &rarr; I<sub>2</sub></span> before equalising electrons!</li>
+              <li><strong><span class="chem-inline">E<sup>&ominus;</sup></span> reducing power:</strong> More <strong>negative</strong> <span class="chem-inline">E<sup>&ominus;</sup></span> = stronger reducing agent (<span class="chem-inline">K = &minus;2.93 V</span> &gt; <span class="chem-inline">Ag = +0.80 V</span>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="answer-drawer">
+          <summary>2-Mark &amp; 3-Mark Quick Model Answers: Stock Notation, Cu<sub>2</sub>O + Cu<sub>2</sub>S &amp; E<sup>&ominus;</sup> Order</summary>
+          <div class="answer-body">
+            <p class="prose"><strong>Stock Notation:</strong> <span class="chem-inline">HAuCl<sub>4</sub> = HAu(III)Cl<sub>4</sub></span>; <span class="chem-inline">Fe<sub>2</sub>O<sub>3</sub> = Fe<sub>2</sub>(III)O<sub>3</sub></span>; <span class="chem-inline">CuI = Cu(I)I</span>; <span class="chem-inline">MnO<sub>2</sub> = Mn(IV)O<sub>2</sub></span>.</p>
+            <p class="prose"><strong>Redox Proof:</strong> <span class="chem-inline">2Cu<sub>2</sub>O + Cu<sub>2</sub>S &rarr; 6Cu + SO<sub>2</sub></span>: Cu reduces (+1 &rarr; 0, oxidant), S oxidises (&minus;2 &rarr; +4, reductant).</p>
+            <p class="prose"><strong>Reducing Power Order (<span class="chem-inline">E<sup>&ominus;</sup></span>):</strong> <span class="chem-inline">Ag (+0.80 V) &lt; Hg (+0.79 V) &lt; Cr (&minus;0.74 V) &lt; Mg (&minus;2.37 V) &lt; K (&minus;2.93 V)</span>.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ===================================================================
+           UNIT 12: ORGANIC CHEMISTRY – BASIC PRINCIPLES & TECHNIQUES
+           =================================================================== -->
+      <section class="unit-section" id="unit-12" aria-labelledby="unit12-heading">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Chapter 3 of 4 &middot; Unit 12</span>
+            <h2 class="section-title" id="unit12-heading">Organic Chemistry &ndash; Basic Principles &amp; Techniques</h2>
+            <p class="lede">Hybridisation, IUPAC priority naming, electron displacement effects, purification methods, Lassaigne&rsquo;s test, and quantitative estimation.</p>
+          </div>
+          <span class="chip">Guaranteed 1-Mark Colours + 5-Mark Numericals</span>
+        </div>
+
+        <div class="callout" data-status="ok">
+          <strong>Mentor Priority:</strong> Unit 12 is a goldmine for easy marks! Remember <strong>Prussian blue (N)</strong>, <strong>black PbS / violet (S)</strong>, <strong>blood red (N + S)</strong>, carbocation stability <strong>3&deg; &gt; 2&deg; &gt; 1&deg;</strong>, and the <strong>Dumas / Carius Sulphur formulas</strong>.
+        </div>
+
+        <!-- Checkpoints -->
+        <div class="wash-band">
+          <div class="label-text" style="margin-bottom:var(--space-sm);">Unit 12 Score-Builder Checkpoints</div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u12-1" onchange="toggleTopic(this)">
+              <span><strong>Hybridisation &amp; <span class="chem-inline">&sigma;/&pi;</span> Bonds:</strong> <span class="chem-inline">sp (50% s) &gt; sp<sup>2</sup> &gt; sp<sup>3</sup></span>; wedge-and-dash <span class="chem-inline">CH<sub>4</sub></span>.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u12-2" onchange="toggleTopic(this)">
+              <span><strong>IUPAC Priority &amp; Isomerism:</strong> <span class="chem-inline">&minus;COOH</span> top priority; chain, position, functional, metamerism.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u12-3" onchange="toggleTopic(this)">
+              <span><strong>Electronic Effects:</strong> <span class="chem-inline">I, R, E</span> effects &amp; Hyperconjugation (<span class="chem-inline">3&deg; &gt; 2&deg; &gt; 1&deg; &gt; CH<sub>3</sub><sup>+</sup></span>).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u12-4" onchange="toggleTopic(this)">
+              <span><strong>Purification, Lassaigne &amp; Dumas/Carius:</strong> TLC <span class="chem-inline">R<sub>f</sub> = x/y</span>, steam distillation, N/S/X tests &amp; % formulas.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Core Breakdown + SVG TLC & Wedge -->
+        <div class="two-col">
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="status-card" data-status="info">
+              <h3 class="subhead">IUPAC Priority &amp; Electron Displacement</h3>
+              <p class="prose" style="margin-top:var(--space-xs);">
+                <strong>Priority Order (Suffix):</strong> <span class="chem-inline">&minus;COOH &gt; &minus;SO<sub>3</sub>H &gt; &minus;COOR &gt; &minus;COCl &gt; &minus;CONH<sub>2</sub> &gt; &minus;CN &gt; &minus;CHO &gt; C=O &gt; &minus;OH &gt; &minus;NH<sub>2</sub> &gt; C=C &gt; C&equiv;C</span>. Halogens, <span class="chem-inline">&minus;NO<sub>2</sub></span>, <span class="chem-inline">&minus;OR</span> are always prefixes.
+              </p>
+              <ul style="margin:var(--space-xs) 0 0 0; padding-left:1.2rem;">
+                <li><strong>Inductive (I):</strong> Permanent <span class="chem-inline">&sigma;</span>-polarisation, fades after 3 bonds. (<span class="chem-inline">Cl<sub>3</sub>CCOOH &gt; Cl<sub>2</sub>CHCOOH &gt; ClCH<sub>2</sub>COOH</span>).</li>
+                <li><strong>Resonance (R):</strong> Permanent <span class="chem-inline">&pi;</span>/lone-pair delocalisation (<span class="chem-inline">+R</span>: <span class="chem-inline">&minus;OH, &minus;NH<sub>2</sub>, &minus;OR</span>; <span class="chem-inline">&minus;R</span>: <span class="chem-inline">&minus;NO<sub>2</sub>, &minus;CHO, &minus;COOH</span>).</li>
+                <li><strong>Electromeric (E):</strong> Temporary <span class="chem-inline">&pi;</span>-shift needing an attacking reagent; dominates over I.</li>
+                <li><strong>Hyperconjugation:</strong> No-bond resonance via <span class="chem-inline">&alpha; C&ndash;H</span> bonds (<span class="chem-inline">(CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup></span> has 9 &alpha;-H vs 3 in ethyl cation).</li>
+              </ul>
+            </div>
+
+            <!-- INTERACTIVE TOOL 3: Lassaigne & Purification Matcher -->
+            <div class="wash-band">
+              <span class="kicker">Interactive Matcher &middot; Qualitative &amp; Purification</span>
+              <h3 class="subhead">Select a test or mixture to see the exact reagent &amp; observation</h3>
+              <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-sm);">
+                <button type="button" class="btn btn-ghost btn-sm is-active" onclick="selectLabTest('nitro', this)">Nitrogen (Lassaigne)</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="selectLabTest('sulphur', this)">Sulphur (Lassaigne)</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="selectLabTest('ns', this)">Both N + S</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="selectLabTest('halogens', this)">Halogens (Cl/Br/I)</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="selectLabTest('sublimation', this)">Camphor + Salt</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="selectLabTest('reduced', this)">Glycerol + Spent-lye</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="selectLabTest('steam', this)">Aniline + Water</button>
+              </div>
+              <div class="status-card" id="lab-test-card" data-status="ok" style="margin-top:var(--space-md);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                  <strong id="lab-test-title">Lassaigne&rsquo;s Test for Nitrogen</strong>
+                  <span class="chip" id="lab-test-badge">Prussian Blue</span>
+                </div>
+                <span class="chem-eq" id="lab-test-eq">Na + C + N &rarr; NaCN &rarr; [Fe(CN)6]^4&minus; + Fe^3+ &rarr; Fe4[Fe(CN)6]3&middot;xH2O</span>
+                <p class="prose" id="lab-test-note" style="color:var(--on-surface-variant);">
+                  Boil sodium fusion extract with FeSO<sub>4</sub>, then acidify with conc. H<sub>2</sub>SO<sub>4</sub>. Prussian blue confirms nitrogen.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SVG: TLC Plate + Wedge-and-Dash -->
+          <div class="diagram-panel">
+            <div class="label-text">Fig. 12.1 &amp; 12.12 &middot; Wedge-and-Dash CH<sub>4</sub> &amp; TLC Plate</div>
+            <svg viewBox="0 0 420 270" width="100%" role="img" aria-label="Methane wedge-and-dash 3D structure and Thin Layer Chromatography plate showing Rf calculation">
+              <!-- Methane Wedge-and-Dash -->
+              <rect x="12" y="12" width="190" height="246" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text x="107" y="34" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">3D CH4 (sp3, 109.5&deg;)</text>
+              <circle cx="107" cy="136" r="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+              <text x="107" y="141" text-anchor="middle" font-family="Figtree, sans-serif" font-size="13" font-weight="800" fill="var(--on-primary-container)">C</text>
+              <!-- In-plane bonds -->
+              <line x1="107" y1="122" x2="107" y2="76" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="107" y="68" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">H (in plane)</text>
+              <line x1="119" y1="142" x2="164" y2="165" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="174" y="172" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">H</text>
+              <!-- Solid wedge (toward) -->
+              <polygon points="96,144 48,194 64,204" fill="var(--primary)" />
+              <text x="48" y="220" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">H (toward you)</text>
+              <!-- Dashed wedge (away) -->
+              <line x1="94" y1="130" x2="86" y2="124" stroke="var(--outline)" stroke-width="2" />
+              <line x1="80" y1="120" x2="70" y2="112" stroke="var(--outline)" stroke-width="3" />
+              <line x1="64" y1="108" x2="52" y2="100" stroke="var(--outline)" stroke-width="4" />
+              <text x="46" y="92" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">H (away)</text>
+
+              <!-- TLC Plate -->
+              <rect x="218" y="12" width="190" height="246" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text x="313" y="34" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Developed TLC Plate</text>
+              <rect x="255" y="48" width="116" height="175" rx="3" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <!-- Solvent front -->
+              <line x1="255" y1="70" x2="371" y2="70" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="313" y="64" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" font-weight="600" fill="var(--on-primary-container)">Solvent front (y)</text>
+              <!-- Spot -->
+              <circle cx="305" cy="122" r="8" fill="var(--tertiary)" opacity="0.85" />
+              <text x="322" y="126" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700" fill="var(--secondary)">Spot (x)</text>
+              <!-- Base line -->
+              <line x1="255" y1="196" x2="371" y2="196" stroke="var(--on-surface)" stroke-width="1.5" />
+              <text x="313" y="212" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface-variant)">Base line (2 cm)</text>
+              <!-- Distance braces -->
+              <line x1="278" y1="122" x2="278" y2="196" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="271" y="162" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--secondary)">x</text>
+              <line x1="352" y1="70" x2="352" y2="196" stroke="var(--primary)" stroke-width="2" />
+              <text x="360" y="138" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--on-primary-container)">y</text>
+              <text x="313" y="244" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="var(--on-surface)">Rf = x / y (0 &le; Rf &le; 1)</text>
+            </svg>
+            <p class="diagram-caption">In Paper Chromatography (partition), <strong>water trapped in cellulose paper</strong> acts as the stationary phase.</p>
+          </div>
+        </div>
+
+        <!-- Quantitative Estimation Table + Traps -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Element / Method</th>
+                <th>Quantitative Formula</th>
+                <th>Key Exam Trap / Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>C &amp; H (Liebig&rsquo;s)</strong></td>
+                <td class="mono">%C = (12 &times; m<sub>CO2</sub> &times; 100)/(44 &times; m) &nbsp;|&nbsp; %H = (2 &times; m<sub>H2O</sub> &times; 100)/(18 &times; m)</td>
+                <td>First U-tube = anhyd. CaCl<sub>2</sub> (H<sub>2</sub>O), second = KOH (CO<sub>2</sub>)</td>
+              </tr>
+              <tr>
+                <td><strong>N (Dumas Method)</strong></td>
+                <td class="mono">p<sub>1</sub> = p<sub>atm</sub> &minus; aq. tension; V<sub>STP</sub> = (p<sub>1</sub>V<sub>1</sub>&times;273)/(760&times;T<sub>1</sub>); %N = (28&times;V<sub>STP</sub>&times;100)/(22400&times;m)</td>
+                <td>Always subtract aqueous tension from total pressure!</td>
+              </tr>
+              <tr>
+                <td><strong>N (Kjeldahl&rsquo;s)</strong></td>
+                <td class="mono">%N = [1.4 &times; M &times; 2(V &minus; V<sub>1</sub>/2)] / m</td>
+                <td><strong>NOT valid</strong> for nitro (&minus;NO<sub>2</sub>), azo, or ring-N (pyridine)</td>
+              </tr>
+              <tr>
+                <td><strong>Halogens (Carius)</strong></td>
+                <td class="mono">%X = (At. mass X &times; m<sub>AgX</sub> &times; 100) / (Mol. mass AgX &times; m)</td>
+                <td>Boil Lassaigne extract with conc. HNO<sub>3</sub> before AgNO<sub>3</sub></td>
+              </tr>
+              <tr>
+                <td><strong>Sulphur (Carius)</strong></td>
+                <td class="mono">%S = (32 &times; m<sub>BaSO4</sub> &times; 100) / (233 &times; m)</td>
+                <td>Acidify with acetic acid (not H<sub>2</sub>SO<sub>4</sub>) in Pb-acetate test</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="answer-drawer">
+          <summary>5-Mark Numericals: Problem 12.21 (Dumas Nitrogen) &amp; Problem 12.24 (Carius Sulphur)</summary>
+          <div class="answer-body">
+            <p class="prose"><strong>Problem 12.21 (Dumas):</strong> <span class="chem-inline">m = 0.3 g</span>, <span class="chem-inline">V<sub>1</sub> = 50 mL</span>, <span class="chem-inline">T<sub>1</sub> = 300 K</span>, <span class="chem-inline">p<sub>total</sub> = 715 mm</span>, aq. tension <span class="chem-inline">= 15 mm</span>.</p>
+            <span class="chem-eq">p<sub>1</sub> = 715 &minus; 15 = 700 mm &nbsp;|&nbsp; V<sub>STP</sub> = (700 &times; 50 &times; 273)/(760 &times; 300) = 41.9 mL &nbsp;|&nbsp; %N = (28 &times; 41.9 &times; 100)/(22400 &times; 0.3) = <strong>17.46%</strong></span>
+            <p class="prose"><strong>Problem 12.24 (Carius Sulphur):</strong> <span class="chem-inline">m = 0.157 g</span> gave <span class="chem-inline">m<sub>1</sub> = 0.4813 g BaSO<sub>4</sub></span> (molar mass 233).</p>
+            <span class="chem-eq">%S = (32 &times; 0.4813 &times; 100) / (233 &times; 0.157) = <strong>42.10%</strong></span>
+          </div>
+        </details>
+      </section>
+
+      <!-- ===================================================================
+           UNIT 13: HYDROCARBONS
+           =================================================================== -->
+      <section class="unit-section" id="unit-13" aria-labelledby="unit13-heading">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Chapter 4 of 4 &middot; Unit 13</span>
+            <h2 class="section-title" id="unit13-heading">Hydrocarbons</h2>
+            <p class="lede">Alkanes, alkenes, alkynes, and benzene—conformations, Markovnikov vs. peroxide rules, ozonolysis, and aromatic electrophilic substitution.</p>
+          </div>
+          <span class="chip">High-Yield Named Reactions + Benzene S<sub>E</sub></span>
+        </div>
+
+        <div class="callout" data-status="ok">
+          <strong>Mentor Priority:</strong> Draw the <strong>Newman projections of ethane</strong> (Staggered vs. Eclipsed), practice the <strong>3-step Benzene S<sub>E</sub> mechanism</strong>, and remember: <strong>Peroxide flips ONLY HBr</strong> (not HCl or HI)!
+        </div>
+
+        <!-- Checkpoints -->
+        <div class="wash-band">
+          <div class="label-text" style="margin-bottom:var(--space-sm);">Unit 13 Score-Builder Checkpoints</div>
+          <div class="checklist">
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u13-1" onchange="toggleTopic(this)">
+              <span><strong>Alkanes:</strong> Staggered vs. eclipsed ethane, Wurtz vs. soda-lime, and free-radical chlorination.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u13-2" onchange="toggleTopic(this)">
+              <span><strong>Alkenes:</strong> <em>Cis/trans</em> b.p. vs m.p., Lindlar vs Na/NH<sub>3</sub>, Markovnikov vs Peroxide (HBr only).</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u13-3" onchange="toggleTopic(this)">
+              <span><strong>Alkynes:</strong> Acidic terminal C&ndash;H (<span class="chem-inline">sp, 50% s</span>), hydration to ethanal, <span class="chem-inline">3C<sub>2</sub>H<sub>2</sub> &rarr; C<sub>6</sub>H<sub>6</sub></span>.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="topic-check" data-topic="u13-4" onchange="toggleTopic(this)">
+              <span><strong>Benzene &amp; Directive Rules:</strong> Hückel <span class="chem-inline">(4n+2)&pi;</span>, 3-step S<sub>E</sub> mechanism, <span class="chem-inline">o/p</span> vs <span class="chem-inline">m</span> directing.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Two SVGs: Newman Projections & Benzene SE Mechanism -->
+        <div class="two-col">
+          <div class="diagram-panel">
+            <div class="label-text">Fig. 13.3 &middot; Newman Projections of Ethane</div>
+            <svg viewBox="0 0 420 210" width="100%" role="img" aria-label="Newman projections of eclipsed and staggered conformations of ethane">
+              <!-- Eclipsed -->
+              <text x="105" y="22" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--error)">Eclipsed (0&deg;, Less Stable)</text>
+              <circle cx="105" cy="105" r="34" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+              <!-- Rear H (slightly offset 6 deg for visibility) -->
+              <line x1="111" y1="71" x2="117" y2="44" stroke="var(--outline)" stroke-width="2" />
+              <text x="122" y="42" font-family="Figtree, sans-serif" font-size="11" fill="var(--on-surface-variant)">H</text>
+              <line x1="137" y1="118" x2="162" y2="132" stroke="var(--outline)" stroke-width="2" />
+              <text x="167" y="138" font-family="Figtree, sans-serif" font-size="11" fill="var(--on-surface-variant)">H</text>
+              <line x1="74" y1="122" x2="50" y2="136" stroke="var(--outline)" stroke-width="2" />
+              <text x="41" y="142" font-family="Figtree, sans-serif" font-size="11" fill="var(--on-surface-variant)">H</text>
+              <!-- Front C dot & bonds -->
+              <circle cx="105" cy="105" r="4" fill="var(--on-surface)" />
+              <line x1="105" y1="105" x2="105" y2="42" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="100" y="38" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">H</text>
+              <line x1="105" y1="105" x2="160" y2="137" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="162" y="150" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">H</text>
+              <line x1="105" y1="105" x2="50" y2="137" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="42" y="154" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">H</text>
+              <text x="105" y="185" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="var(--error)">Max torsional strain</text>
+
+              <!-- Staggered -->
+              <text x="315" y="22" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--secondary)">Staggered (60&deg;, More Stable)</text>
+              <circle cx="315" cy="105" r="34" fill="var(--ok-tint)" stroke="var(--tertiary)" stroke-width="2" />
+              <!-- Rear H at 60, 180, 300 -->
+              <line x1="344" y1="88" x2="368" y2="74" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="373" y="74" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">H</text>
+              <line x1="315" y1="139" x2="315" y2="166" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="315" y="177" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">H</text>
+              <line x1="286" y1="88" x2="262" y2="74" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="252" y="74" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">H</text>
+              <!-- Front C dot & bonds -->
+              <circle cx="315" cy="105" r="4" fill="var(--on-surface)" />
+              <line x1="315" y1="105" x2="315" y2="42" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="315" y="38" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">H</text>
+              <line x1="315" y1="105" x2="370" y2="137" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="376" y="144" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">H</text>
+              <line x1="315" y1="105" x2="260" y2="137" stroke="var(--on-surface)" stroke-width="2.5" />
+              <text x="249" y="144" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">H</text>
+              <text x="315" y="196" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="var(--secondary)">Min strain (12.5 kJ/mol lower)</text>
+            </svg>
+            <p class="diagram-caption">Free C&ndash;C &sigma;-rotation changes dihedral angle; staggered puts C&ndash;H electron clouds farthest apart.</p>
+          </div>
+
+          <div class="diagram-panel">
+            <div class="label-text">5-Mark Diagram &middot; Benzene Electrophilic Substitution (S<sub>E</sub>)</div>
+            <svg viewBox="0 0 420 210" width="100%" role="img" aria-label="Three-step electrophilic substitution mechanism on benzene forming resonance-stabilised arenium ion">
+              <!-- Benzene ring -->
+              <polygon points="56,64 82,79 82,109 56,124 30,109 30,79" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2" />
+              <circle cx="56" cy="94" r="15" fill="none" stroke="var(--primary)" stroke-width="1.8" />
+              <text x="98" y="98" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="var(--primary)">+ E+</text>
+              <path d="M132 94 L162 94 M156 89 L162 94 L156 99" fill="none" stroke="var(--on-surface)" stroke-width="2" />
+              <text x="147" y="84" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface-variant)">Step 2</text>
+
+              <!-- Arenium Ion (sigma complex) -->
+              <rect x="172" y="42" width="110" height="106" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+              <polygon points="227,64 253,79 253,109 227,124 201,109 201,79" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2" />
+              <!-- sp3 carbon with H and E -->
+              <line x1="227" y1="64" x2="215" y2="48" stroke="var(--on-surface)" stroke-width="1.8" />
+              <line x1="227" y1="64" x2="239" y2="48" stroke="var(--primary)" stroke-width="1.8" />
+              <text x="206" y="54" font-family="Figtree, sans-serif" font-size="10" font-weight="700" fill="var(--on-surface)">H</text>
+              <text x="242" y="54" font-family="Figtree, sans-serif" font-size="10" font-weight="700" fill="var(--primary)">E</text>
+              <!-- Partial conjugated arc -->
+              <path d="M245 83 A17 17 0 1 1 209 83" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="3 2" />
+              <text x="227" y="100" text-anchor="middle" font-family="Figtree, sans-serif" font-size="13" font-weight="800" fill="var(--primary)">+</text>
+              <text x="227" y="140" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" font-weight="700" fill="var(--on-primary-container)">Arenium ion (sp3 C)</text>
+
+              <!-- Step 3 arrow -->
+              <path d="M292 94 L328 94 M322 89 L328 94 L322 99" fill="none" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="310" y="84" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" font-weight="600" fill="var(--secondary)">&minus;H+</text>
+
+              <!-- Substituted Benzene -->
+              <polygon points="366,64 392,79 392,109 366,124 340,109 340,79" fill="var(--ok-tint)" stroke="var(--tertiary)" stroke-width="2" />
+              <circle cx="366" cy="94" r="15" fill="none" stroke="var(--tertiary)" stroke-width="1.8" />
+              <line x1="366" y1="64" x2="366" y2="44" stroke="var(--tertiary)" stroke-width="2" />
+              <text x="366" y="38" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="800" fill="var(--secondary)">E</text>
+              <text x="366" y="144" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700" fill="var(--secondary)">Aromaticity restored</text>
+
+              <text x="210" y="185" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11" fill="var(--on-surface-variant)">Step 1 generates E+ (e.g., NO2+ from HNO3 + H2SO4, or Cl+ with AlCl3).</text>
+            </svg>
+            <p class="diagram-caption">Uniform benzene C&ndash;C bond length = <strong>139 pm</strong>. Hückel aromatic rule: planar, conjugated, <strong>(4n + 2)&pi;</strong> electrons.</p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE TOOL 4: Reaction & Directive Influence Predictor -->
+        <div class="wash-band">
+          <span class="kicker">Interactive Predictor &middot; Alkene, Alkyne &amp; Benzene Rules</span>
+          <h3 class="subhead">Pick a reaction or benzene substituent to see the major product &amp; rule</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-sm);">
+            <button type="button" class="btn btn-ghost btn-sm is-active" onclick="selectHydroRxn('markovnikov', this)">Propene + HBr</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectHydroRxn('peroxide', this)">Propene + HBr + Peroxide</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectHydroRxn('hclperoxide', this)">Propene + HCl + Peroxide</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectHydroRxn('lindlar', this)">Alkyne + Lindlar&rsquo;s</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectHydroRxn('nanhi', this)">Alkyne + Na / liq. NH<sub>3</sub></button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectHydroRxn('ethyne_h2o', this)">Ethyne + Hg<sup>2+</sup>/H<sup>+</sup></button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectHydroRxn('halogen_dir', this)">&minus;Cl on Benzene</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="selectHydroRxn('nitro_conv', this)">Make m-Nitrochlorobenzene</button>
+          </div>
+          <div class="status-card" id="hydro-rxn-card" data-status="info" style="margin-top:var(--space-md);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+              <strong id="hydro-rxn-title">Markovnikov Addition (Propene + HBr)</strong>
+              <span class="chip" id="hydro-rxn-badge" data-status="info">2&deg; Carbocation</span>
+            </div>
+            <span class="chem-eq" id="hydro-rxn-eq">CH3&minus;CH=CH2 + HBr &rarr; CH3&minus;CH(Br)&minus;CH3 (2-Bromopropane, major)</span>
+            <p class="prose" id="hydro-rxn-note" style="color:var(--on-surface-variant);">
+              Negative part (Br<sup>&minus;</sup>) attaches to the doubly bonded carbon with fewer H atoms via the more stable 2&deg; carbocation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cheat Table + Traps -->
+        <div class="card-grid">
+          <div class="status-card" data-status="info">
+            <h3 class="subhead">Must-Know Named Conversions</h3>
+            <ul style="margin:var(--space-sm) 0 0 0; padding-left:1.2rem;">
+              <li><strong>Wurtz (even C):</strong> <span class="chem-inline">2R&ndash;X + 2Na &rarr; R&ndash;R + 2NaX</span> (dry ether).</li>
+              <li><strong>Soda-lime (&minus;1 C):</strong> <span class="chem-inline">RCOONa + NaOH &rarr; R&ndash;H + Na<sub>2</sub>CO<sub>3</sub></span> (CaO, &Delta;).</li>
+              <li><strong>Kolbe Electrolysis:</strong> <span class="chem-inline">CH<sub>3</sub>COONa &rarr; C<sub>2</sub>H<sub>6</sub></span> at anode (cannot make CH<sub>4</sub>).</li>
+              <li><strong>Ethyne &rarr; Benzene:</strong> <span class="chem-inline">3CH&equiv;CH &rarr; C<sub>6</sub>H<sub>6</sub></span> (red-hot Fe tube, 873 K).</li>
+              <li><strong>Unsaturation tests:</strong> Decolourises <span class="chem-inline">Br<sub>2</sub>/CCl<sub>4</sub></span> &amp; cold dil. <span class="chem-inline">KMnO<sub>4</sub></span> (Baeyer&rsquo;s).</li>
+            </ul>
+          </div>
+
+          <div class="status-card" data-status="alert">
+            <span class="chip" data-status="alert">Common Unit 13 Exam Traps</span>
+            <ul style="margin:var(--space-sm) 0 0 0; padding-left:1.2rem; font-size:0.95rem;">
+              <li><strong>Kharasch (Peroxide) Effect:</strong> Works <strong>ONLY with HBr</strong>—HCl and HI still give Markovnikov products.</li>
+              <li><strong>Cis vs Trans:</strong> <em>cis</em> has higher boiling point (polar); <em>trans</em> has higher melting point in solids (tighter packing).</li>
+              <li><strong>Halogens (&minus;Cl, &minus;Br) on benzene:</strong> Moderately deactivating (<span class="chem-inline">&minus;I</span>) yet <strong>ortho/para-directing</strong> (<span class="chem-inline">+R</span>).</li>
+              <li><strong>Synthesis order:</strong> To make <em>m</em>-nitrochlorobenzene, <strong>nitrate first</strong> then chlorinate; for <em>p</em>-nitrobromobenzene, <strong>brominate first</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="answer-drawer">
+          <summary>5-Mark Model Answers: Chlorination of CH<sub>4</sub>, Ozonolysis (Ex. 13.6) &amp; Butane Combustion (Ex. 13.8)</summary>
+          <div class="answer-body">
+            <p class="prose"><strong>Free-Radical Chlorination:</strong> (1) Initiation: <span class="chem-inline">Cl<sub>2</sub> &rarr; 2Cl&bull;</span> (h&nu;); (2) Propagation: <span class="chem-inline">CH<sub>4</sub> + Cl&bull; &rarr; CH<sub>3</sub>&bull; + HCl</span>, then <span class="chem-inline">CH<sub>3</sub>&bull; + Cl<sub>2</sub> &rarr; CH<sub>3</sub>Cl + Cl&bull;</span>; (3) Termination: <span class="chem-inline">H<sub>3</sub>C&bull; + &bull;CH<sub>3</sub> &rarr; C<sub>2</sub>H<sub>6</sub></span> explains trace ethane byproduct.</p>
+            <p class="prose"><strong>Exercise 13.6 (Ozonolysis):</strong> Alkene &lsquo;A&rsquo; gives 2 mol aldehyde of molar mass 44 u (<span class="chem-inline">14n + 16 = 44 &rArr; n = 2</span>, ethanal <span class="chem-inline">CH<sub>3</sub>CHO</span>). Joining the two C=O carbons gives <strong>But-2-ene (<span class="chem-inline">CH<sub>3</sub>&minus;CH=CH&minus;CH<sub>3</sub></span>)</strong> (3 C&ndash;C &sigma;, 8 C&ndash;H &sigma;, 1 &pi; bond).</p>
+            <p class="prose"><strong>Exercise 13.8 (Butane Combustion):</strong> <span class="chem-inline">C<sub>4</sub>H<sub>10</sub>(g) + (13/2)O<sub>2</sub>(g) &rarr; 4CO<sub>2</sub>(g) + 5H<sub>2</sub>O(l)</span>; requires <strong>6.5 mol O<sub>2</sub> = 208 g (0.208 kg)</strong> releasing 2875.84 kJ.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ===================================================================
+           KSEAB PRACTICE ARENA (24 INTERACTIVE QUESTIONS + FLASHCARDS)
+           =================================================================== -->
+      <section class="unit-section" id="practice-arena" aria-labelledby="arena-heading">
+        <div class="section-header">
+          <div>
+            <span class="kicker">KSEAB 1st PUC Pattern Drill &middot; Part A &amp; Quick Wins</span>
+            <h2 class="section-title" id="arena-heading">24-Question Exam Practice Arena</h2>
+            <p class="lede">Every question here comes straight from the 1-mark MCQs and fill-in-the-blanks in your 4 study guides. Answer any question to get instant mentor feedback and update your Readiness Meter.</p>
+          </div>
+          <span class="chip" id="arena-score-chip">0 / 24 Correct</span>
+        </div>
+
+        <!-- Unit filter bar -->
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);" role="group" aria-label="Filter practice questions by unit">
+          <button type="button" class="btn btn-secondary btn-sm is-active" onclick="filterQuiz('all', this)">All Units (24)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('u6', this)">Unit 6: Thermodynamics (6)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('u8', this)">Unit 8: Redox (6)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('u12', this)">Unit 12: Organic Basics (6)</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('u13', this)">Unit 13: Hydrocarbons (6)</button>
+        </div>
+
+        <div id="quiz-container" style="display:grid; gap:var(--space-md);"></div>
+
+        <!-- Night-before Flashcards -->
+        <div class="wash-band" style="margin-top:var(--space-md);">
+          <span class="kicker">5-Minute Night-Before Revision</span>
+          <h3 class="subhead">Tap any card to check your memory before walking into the exam hall</h3>
+          <div class="card-grid" style="margin-top:var(--space-md);" id="flashcards-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           REVISION VIDEOS, DOWNLOADED STUDIO FILES & GITHUB HOSTING HUB
+           =================================================================== -->
+      <section class="unit-section" id="revision-hub" aria-labelledby="hub-heading">
+        <div class="section-header">
+          <div>
+            <span class="kicker">Offline Study &amp; GitHub Pages Deployment</span>
+            <h2 class="section-title" id="hub-heading">Revision Videos &amp; Downloaded Studio Files Hub</h2>
+            <p class="lede">
+              Attach your downloaded NotebookLM Studio files (Audio Overviews, Mind Maps, Video Overviews, PDFs) and revision videos using clean relative folder paths so the entire study kit works both offline on your computer and hosted live on GitHub Pages.
+            </p>
+          </div>
+          <span class="chip" data-status="info">GitHub-Ready Relative Paths</span>
+        </div>
+
+        <!-- GitHub Folder Layout + 4-Step Hosting Checklist -->
+        <div class="two-col">
+          <div class="status-card" data-status="info">
+            <h3 class="subhead">Recommended GitHub Repository Layout</h3>
+            <p class="prose" style="margin-top:var(--space-xs); color:var(--on-surface-variant);">
+              Save this file as <span class="chem-inline">index.html</span> in your repository root, then place your videos inside <span class="chem-inline">videos/</span> and your downloaded Studio files inside <span class="chem-inline">studio/</span>:
+            </p>
+            <pre class="chem-eq" style="line-height:1.5;">my-puc1-chemistry/
+├── index.html
+├── videos/
+│   ├── unit6-thermodynamics.mp4
+│   ├── unit8-redox.mp4
+│   ├── unit12-organic.mp4
+│   └── unit13-hydrocarbons.mp4
+└── studio/
+    ├── unit6-audio-overview.mp3
+    ├── unit8-redox-mindmap.png
+    ├── unit12-organic-notes.pdf
+    └── unit13-hydrocarbons-audio.mp3</pre>
+          </div>
+
+          <div class="wash-band">
+            <div class="label-text" style="margin-bottom:var(--space-sm);">4-Step GitHub Pages Publishing Checklist</div>
+            <div style="display:grid; gap:var(--space-sm);">
+              <label class="check-item">
+                <input type="checkbox" class="gh-check" data-gh="gh-1" onchange="toggleGhStep(this)">
+                <span><span class="step-badge">1</span> Create a public GitHub repository (e.g., <span class="chem-inline">puc1-chem-revision</span>).</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="gh-check" data-gh="gh-2" onchange="toggleGhStep(this)">
+                <span><span class="step-badge">2</span> Upload this file as <span class="chem-inline">index.html</span> along with your <span class="chem-inline">videos/</span> and <span class="chem-inline">studio/</span> folders.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="gh-check" data-gh="gh-3" onchange="toggleGhStep(this)">
+                <span><span class="step-badge">3</span> Open <strong>Settings &rarr; Pages</strong>, pick <strong>Deploy from a branch</strong> (<span class="chem-inline">main</span> / <span class="chem-inline">/root</span>), and Save.</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" class="gh-check" data-gh="gh-4" onchange="toggleGhStep(this)">
+                <span><span class="step-badge">4</span> Test your live GitHub Pages URL on your phone so you can revise anywhere before the test.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Revision Video Embed Slots -->
+        <div>
+          <h3 class="subhead" style="margin-bottom:var(--space-sm);">Chapter Revision Video Slots</h3>
+          <p class="prose" style="color:var(--on-surface-variant); margin-bottom:var(--space-md);">
+            Preview any downloaded <span class="chem-inline">.mp4</span> / <span class="chem-inline">.webm</span> video right now from your device, or set the relative GitHub path (for example <span class="chem-inline">./videos/unit6-thermodynamics.mp4</span>) and click <strong>Load Repo Path</strong>.
+          </p>
+          <div class="card-grid" id="video-slots-grid"></div>
+        </div>
+
+        <!-- Downloaded Studio Files Manager -->
+        <div class="wash-band">
+          <div class="section-header">
+            <div>
+              <span class="kicker">NotebookLM Studio Downloads</span>
+              <h3 class="subhead">Linked Studio Audio Overviews, Mind Maps &amp; Study Guides</h3>
+            </div>
+          </div>
+
+          <div class="card-grid" id="studio-files-grid" style="margin-top:var(--space-md);"></div>
+
+          <!-- Add Custom Studio File Form -->
+          <div class="status-card" data-status="info" style="margin-top:var(--space-lg);">
+            <h4 class="subhead">Add Another Downloaded Studio File</h4>
+            <div class="control-row" style="margin-top:var(--space-sm);">
+              <div class="field-group" style="flex:1 1 200px;">
+                <label class="field-label" for="new-studio-title">File Title</label>
+                <input type="text" class="input" id="new-studio-title" value="Unit 6 &amp; 8 Formula Sheet">
+              </div>
+              <div class="field-group" style="flex:1 1 160px;">
+                <label class="field-label" for="new-studio-unit">Chapter</label>
+                <select class="select" id="new-studio-unit">
+                  <option value="Unit 6: Thermodynamics">Unit 6: Thermodynamics</option>
+                  <option value="Unit 8: Redox Reactions">Unit 8: Redox Reactions</option>
+                  <option value="Unit 12: Organic Basics">Unit 12: Organic Basics</option>
+                  <option value="Unit 13: Hydrocarbons">Unit 13: Hydrocarbons</option>
+                  <option value="All 4 Units">All 4 Units</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 150px;">
+                <label class="field-label" for="new-studio-type">File Type</label>
+                <select class="select" id="new-studio-type">
+                  <option value="Audio Overview">Audio Overview (.mp3/.m4a)</option>
+                  <option value="Mind Map">Mind Map (.png/.svg)</option>
+                  <option value="Study Guide PDF">Study Guide (.pdf)</option>
+                  <option value="Flashcards CSV">Flashcards (.csv)</option>
+                </select>
+              </div>
+              <div class="field-group" style="flex:1 1 220px;">
+                <label class="field-label" for="new-studio-path">Relative GitHub Path</label>
+                <input type="text" class="input mono" id="new-studio-path" value="./studio/formula-sheet.pdf">
+              </div>
+              <div>
+                <button type="button" class="btn btn-primary" onclick="addStudioFile()">Add Studio File</button>
+              </div>
+            </div>
+            <p id="studio-form-msg" style="margin:var(--space-sm) 0 0 0; font-size:0.9rem; color:var(--secondary);" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <strong>Sources &amp; Grounding:</strong> Built directly from your four saved Karnataka 1st PUC / NCERT Class 11 Chemistry study guides (Unit 6: Chemical Thermodynamics, Unit 8: Redox Reactions, Unit 12: Organic Chemistry &ndash; Some Basic Principles and Techniques, and Unit 13: Hydrocarbons) following the KSEAB question-paper blueprint.
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT (notebookAppApi with safe standalone fallback)
+    // =========================================================================
+    var appState = {
+      topics: {},
+      quizAnswers: {},
+      ghSteps: {},
+      videos: [
+        {
+          id: `v6`,
+          unit: `Unit 6: Thermodynamics`,
+          title: `Thermodynamics & Gibbs Revision`,
+          path: `./videos/unit6-thermodynamics.mp4`,
+          uploaded: false
+        },
+        {
+          id: `v8`,
+          unit: `Unit 8: Redox Reactions`,
+          title: `Daniell Cell & Redox Balancing`,
+          path: `./videos/unit8-redox.mp4`,
+          uploaded: false
+        },
+        {
+          id: `v12`,
+          unit: `Unit 12: Organic Basics`,
+          title: `IUPAC, Effects & Lassaigne Test`,
+          path: `./videos/unit12-organic.mp4`,
+          uploaded: false
+        },
+        {
+          id: `v13`,
+          unit: `Unit 13: Hydrocarbons`,
+          title: `Markovnikov, Peroxide & Benzene SE`,
+          path: `./videos/unit13-hydrocarbons.mp4`,
+          uploaded: false
+        }
+      ],
+      studioFiles: [
+        {
+          id: `s1`,
+          title: `Thermodynamics Audio Overview`,
+          unit: `Unit 6: Thermodynamics`,
+          type: `Audio Overview`,
+          path: `./studio/unit6-audio-overview.mp3`,
+          ready: false
+        },
+        {
+          id: `s2`,
+          title: `Redox Reactions Mind Map`,
+          unit: `Unit 8: Redox Reactions`,
+          type: `Mind Map`,
+          path: `./studio/unit8-redox-mindmap.png`,
+          ready: false
+        },
+        {
+          id: `s3`,
+          title: `Organic Principles & Lassaigne Notes`,
+          unit: `Unit 12: Organic Basics`,
+          type: `Study Guide PDF`,
+          path: `./studio/unit12-organic-notes.pdf`,
+          ready: false
+        },
+        {
+          id: `s4`,
+          title: `Hydrocarbons Video / Audio Summary`,
+          unit: `Unit 13: Hydrocarbons`,
+          type: `Audio Overview`,
+          path: `./studio/unit13-hydrocarbons-audio.mp3`,
+          ready: false
+        }
+      ]
+    };
+
+    var activeQuizFilter = `all`;
+    var balancerMode = `acidic`;
+    var balancerStepIdx = 0;
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    // =========================================================================
+    // DATA SETS (All strings use backticks)
+    // =========================================================================
+    var ON_COMPOUNDS = {
+      h2o2: {
+        title: `Hydrogen Peroxide (H2O2)`,
+        badge: `Oxygen Exception (&minus;1)`,
+        status: `alert`,
+        calc: `2(+1) + 2(x) = 0  =>  x = -1`,
+        note: `In peroxides with an O-O single bond (H2O2, Na2O2), oxygen is -1 instead of -2. It can both oxidise and reduce (disproportionation).`
+      },
+      ko2: {
+        title: `Potassium Superoxide (KO2)`,
+        badge: `Superoxide (&minus;1/2)`,
+        status: `alert`,
+        calc: `(+1) + 2(x) = 0  =>  x = -1/2`,
+        note: `Alkali metal K is always +1, so each oxygen in a superoxide (KO2, RbO2) has an oxidation number of -1/2.`
+      },
+      of2: {
+        title: `Oxygen Difluoride (OF2)`,
+        badge: `Positive Oxygen (+2)`,
+        status: `alert`,
+        calc: `x + 2(-1) = 0  =>  x = +2`,
+        note: `Fluorine is ALWAYS -1 in all compounds because it is the most electronegative element, forcing oxygen to +2 in OF2 (and +1 in O2F2).`
+      },
+      nah: {
+        title: `Sodium Hydride (NaH)`,
+        badge: `Hydrogen Exception (&minus;1)`,
+        status: `alert`,
+        calc: `(+1) + x = 0  =>  x = -1`,
+        note: `Hydrogen is +1 normally, EXCEPT in binary metal hydrides (LiH, NaH, CaH2) where it takes -1.`
+      },
+      haucl4: {
+        title: `Tetrachloroauric(III) acid (HAuCl4)`,
+        badge: `Stock: HAu(III)Cl4`,
+        status: `info`,
+        calc: `(+1) + x + 4(-1) = 0  =>  x = +3`,
+        note: `Stock notation places the metal's positive oxidation number as a Roman numeral in parentheses immediately after its symbol: HAu(III)Cl4.`
+      },
+      fe2o3: {
+        title: `Iron(III) Oxide (Fe2O3)`,
+        badge: `Stock: Fe2(III)O3`,
+        status: `info`,
+        calc: `2(x) + 3(-2) = 0  =>  x = +3`,
+        note: `Stock notation distinguishes Fe(II)O from Fe2(III)O3, and Sn(II)Cl2 from Sn(IV)Cl4.`
+      },
+      c3o2: {
+        title: `Carbon Suboxide (C3O2)`,
+        badge: `Fractional Average (4/3)`,
+        status: `warn`,
+        calc: `O=C(+2)=C*(0)=C(+2)=O  =>  Average = (2+0+2)/3 = 4/3`,
+        note: `Electrons are never transferred in fractions! The two outer carbons are +2 and the central carbon is 0, averaging +4/3.`
+      },
+      s4o6: {
+        title: `Tetrathionate Ion (S4O6^2-)`,
+        badge: `Fractional Average (+2.5)`,
+        status: `warn`,
+        calc: `-O-S(+5)(=O)2-S*(0)-S*(0)-S(+5)(=O)2-O-  =>  Avg = 10/4 = +2.5`,
+        note: `The two middle sulphur atoms are bonded only to each other (O.N. = 0), while the two outer sulphurs are +5 each.`
+      },
+      clo4: {
+        title: `Perchlorate Ion (ClO4^-)`,
+        badge: `Cannot Disproportionate`,
+        status: `ok`,
+        calc: `x + 4(-2) = -1  =>  x = +7 (Maximum for Cl)`,
+        note: `Chlorine is already at its highest possible state (+7, Group 17 - 10 = 7). Because it cannot go higher, ClO4^- never disproportionates.`
+      }
+    };
+
+    var BALANCER_DATA = {
+      acidic: [
+        {
+          title: `1. Write skeletal equation & assign oxidation numbers`,
+          eq: `Cr2O7^2-(aq) [+6] + SO3^2-(aq) [+4] -> Cr^3+(aq) [+3] + SO4^2-(aq) [+6]`,
+          explain: `Each Cr decreases from +6 to +3 (3 units per atom, 6 for 2 Cr). S increases from +4 to +6 (2 units).`
+        },
+        {
+          title: `2. Balance main atoms & equalise O.N. change`,
+          eq: `Cr2O7^2-(aq) + 3 SO3^2-(aq) -> 2 Cr^3+(aq) + 3 SO4^2-(aq)`,
+          explain: `Balance 2 Cr on RHS first, then multiply SO3^2- and SO4^2- by 3 so total O.N. increase (3 x 2 = 6) equals decrease (6).`
+        },
+        {
+          title: `3. Balance ionic charge using H+ (Acidic Medium)`,
+          eq: `Cr2O7^2-(aq) + 3 SO3^2-(aq) + 8 H+(aq) -> 2 Cr^3+(aq) + 3 SO4^2-(aq)`,
+          explain: `LHS charge = -2 + 3(-2) = -8. RHS charge = 2(+3) + 3(-2) = 0. Add 8 H+ to LHS to make both sides 0.`
+        },
+        {
+          title: `4. Balance H and O atoms by adding H2O`,
+          eq: `Cr2O7^2-(aq) + 3 SO3^2-(aq) + 8 H+(aq) -> 2 Cr^3+(aq) + 3 SO4^2-(aq) + 4 H2O(l)`,
+          explain: `8 H+ on LHS need 4 H2O on RHS. Final check: 2 Cr, 3 S, 16 O, 8 H, and net charge 0 on both sides!`
+        }
+      ],
+      basic: [
+        {
+          title: `1. Split into oxidation & reduction halves; balance main atoms`,
+          eq: `Oxidation: 2 I-(aq) -> I2(s)   |   Reduction: MnO4-(aq) -> MnO2(s)`,
+          explain: `Always balance atoms other than O and H first (2 I- on LHS to match I2).`
+        },
+        {
+          title: `2. Balance O with H2O and H with H+ first`,
+          eq: `MnO4-(aq) + 4 H+(aq) -> MnO2(s) + 2 H2O(l)`,
+          explain: `Reduction half has 4 O on LHS and 2 O on RHS, so add 2 H2O to RHS and 4 H+ to LHS.`
+        },
+        {
+          title: `3. Convert to Basic Medium by adding OH- to both sides`,
+          eq: `MnO4-(aq) + 2 H2O(l) -> MnO2(s) + 4 OH-(aq)`,
+          explain: `Add 4 OH- to both sides; 4 H+ + 4 OH- = 4 H2O on LHS, then cancel 2 H2O from both sides.`
+        },
+        {
+          title: `4. Balance electrons & equalise both halves`,
+          eq: `Ox (x3): 6 I- -> 3 I2 + 6 e-   |   Red (x2): 2 MnO4- + 4 H2O + 6 e- -> 2 MnO2 + 8 OH-`,
+          explain: `Add 2 e- to Ox half and 3 e- to Red half, then multiply by 3 and 2 so 6 e- cancel cleanly.`
+        },
+        {
+          title: `5. Add halves & verify atoms and charge`,
+          eq: `6 I-(aq) + 2 MnO4-(aq) + 4 H2O(l) -> 3 I2(s) + 2 MnO2(s) + 8 OH-(aq)`,
+          explain: `Check charges: LHS = -6 - 2 = -8; RHS = -8. Atoms: 6 I, 2 Mn, 12 O, 8 H on both sides!`
+        }
+      ]
+    };
+
+    var LAB_TESTS = {
+      nitro: {
+        title: `Lassaigne's Test for Nitrogen`,
+        badge: `Prussian Blue`,
+        status: `ok`,
+        eq: `Na + C + N -> NaCN  |  6 CN- + Fe2+ -> [Fe(CN)6]4-  |  + Fe3+ -> Fe4[Fe(CN)6]3.xH2O`,
+        note: `Boil sodium fusion extract with FeSO4 and acidify with conc. H2SO4. Formation of Prussian blue confirms nitrogen.`
+      },
+      sulphur: {
+        title: `Lassaigne's Test for Sulphur`,
+        badge: `Black PbS / Violet`,
+        status: `ok`,
+        eq: `S2- + Pb2+ -> PbS (black ppt)  |  S2- + [Fe(CN)5NO]2- -> [Fe(CN)5NOS]4- (violet)`,
+        note: `Trap: Always acidify with ACETIC ACID before adding lead acetate—never H2SO4 (which forms white PbSO4).`
+      },
+      ns: {
+        title: `Both Nitrogen & Sulphur Present`,
+        badge: `Blood Red Colour`,
+        status: `warn`,
+        eq: `Na + C + N + S -> NaSCN  |  Fe3+ + SCN- -> [Fe(SCN)]2+ (Blood Red)`,
+        note: `No Prussian blue forms unless you fuse with EXCESS sodium, which splits NaSCN + 2Na -> NaCN + Na2S.`
+      },
+      halogens: {
+        title: `Lassaigne's Test for Halogens (Cl, Br, I)`,
+        badge: `AgX Precipitates`,
+        status: `info`,
+        eq: `NaX + AgNO3 -> AgX(s) + NaNO3  (Boil with conc. HNO3 first!)`,
+        note: `Always boil extract with conc. HNO3 first to decompose NaCN and Na2S. AgCl = white (soluble in NH4OH), AgBr = pale yellow, AgI = yellow (insoluble).`
+      },
+      sublimation: {
+        title: `Purification: Sublimation`,
+        badge: `Sublimable Solid`,
+        status: `info`,
+        eq: `Solid (camphor / naphthalene / iodine) --heat--> Vapour --cool--> Pure Solid`,
+        note: `Separates sublimable solids like camphor directly from non-sublimable impurities like calcium sulphate.`
+      },
+      reduced: {
+        title: `Distillation Under Reduced Pressure`,
+        badge: `Glycerol from Spent-Lye`,
+        status: `info`,
+        eq: `Lower external pressure -> Liquid boils below decomposition temperature`,
+        note: `Used in the soap industry to separate glycerol from spent-lye because glycerol decomposes at its normal boiling point.`
+      },
+      steam: {
+        title: `Steam Distillation`,
+        badge: `Aniline + Water`,
+        status: `info`,
+        eq: `Mixture boils below 373 K when total pressure p = p1 (organic) + p2 (water)`,
+        note: `Best for steam-volatile, water-immiscible liquids such as aniline-water mixtures.`
+      }
+    };
+
+    var HYDRO_RXNS = {
+      markovnikov: {
+        title: `Markovnikov Addition (Propene + HBr)`,
+        badge: `2-Bromopropane (Major)`,
+        status: `info`,
+        eq: `CH3-CH=CH2 + HBr -> CH3-CH(Br)-CH3 (via 2 deg carbocation)`,
+        note: `Negative part (Br-) attaches to the doubly bonded carbon with fewer H atoms because the 2 deg carbocation is more stable than 1 deg.`
+      },
+      peroxide: {
+        title: `Peroxide / Kharasch Effect (HBr ONLY!)`,
+        badge: `1-Bromopropane (Anti-Markovnikov)`,
+        status: `ok`,
+        eq: `CH3-CH=CH2 + HBr --(C6H5CO)2O2--> CH3-CH2-CH2-Br`,
+        note: `Proceeds via a free radical chain mechanism forming the more stable 2 deg radical, putting Br on the terminal carbon.`
+      },
+      hclperoxide: {
+        title: `Trap: Propene + HCl + Peroxide`,
+        badge: `STILL Markovnikov!`,
+        status: `alert`,
+        eq: `CH3-CH=CH2 + HCl --peroxide--> CH3-CH(Cl)-CH3 (2-Chloropropane)`,
+        note: `Peroxide effect works ONLY with HBr! The H-Cl bond (430.5 kJ/mol) is too strong to cleave into radicals, and HI forms I2 molecules.`
+      },
+      lindlar: {
+        title: `Controlled Reduction: Lindlar's Catalyst`,
+        badge: `cis-Alkene`,
+        status: `info`,
+        eq: `RC=CR' + H2 --Pd/C (Lindlar)--> cis-RCH=CHR'`,
+        note: `Partially deactivated palladised charcoal adds both H atoms from the same side to give the cis isomer (higher boiling point).`
+      },
+      nanhi: {
+        title: `Birch-type Reduction: Na in liquid NH3`,
+        badge: `trans-Alkene`,
+        status: `info`,
+        eq: `RC=CR' + H2 --Na / liq. NH3--> trans-RCH=CHR'`,
+        note: `Gives the trans isomer (zero dipole moment in symmetrical alkenes, higher melting point in solids).`
+      },
+      ethyne_h2o: {
+        title: `Hydration of Ethyne (Hg2+ / H+ at 333 K)`,
+        badge: `Ethanal (CH3CHO)`,
+        status: `ok`,
+        eq: `HC=CH + H2O --Hg2+/H+, 333 K--> [CH2=CH-OH] --tautomerism--> CH3CHO`,
+        note: `Ethyne yields ethanal (acetaldehyde), whereas propyne yields propanone (acetone).`
+      },
+      halogen_dir: {
+        title: `Directive Exception: Halogens (-Cl, -Br) on Benzene`,
+        badge: `Deactivating yet o/p-Directing`,
+        status: `warn`,
+        eq: `Chlorobenzene + E+ -> o- and p-products (major), but slower than benzene`,
+        note: `Strong -I effect withdraws electrons (deactivating), while +R resonance concentrates remaining density at ortho & para positions.`
+      },
+      nitro_conv: {
+        title: `Trap: Benzene to m-Nitrochlorobenzene`,
+        badge: `Nitrate FIRST, then Chlorinate`,
+        status: `alert`,
+        eq: `Benzene -> (HNO3/H2SO4) Nitrobenzene -> (Cl2/AlCl3) m-Nitrochlorobenzene`,
+        note: `-NO2 is meta-directing. If you chlorinated first (-Cl is o/p-directing), you would get o/p-nitrochlorobenzene instead!`
+      }
+    };
+
+    var QUIZ_QUESTIONS = [
+      // Unit 6 (6)
+      {
+        id: `q1`, unit: `u6`, type: `mcq`,
+        q: `A thermodynamic state function is a quantity:`,
+        opts: [`used to determine heat changes`, `whose value is independent of path`, `used to determine pressure-volume work`, `whose value depends on temperature only`],
+        ans: 1,
+        explain: `State functions (p, V, T, U, H, S, G) depend only on initial and final states, never on the path taken.`
+      },
+      {
+        id: `q2`, unit: `u6`, type: `mcq`,
+        q: `For a process to occur under adiabatic conditions, the correct condition is:`,
+        opts: [`Delta T = 0`, `Delta p = 0`, `q = 0`, `w = 0`],
+        ans: 2,
+        explain: `In an adiabatic process, no heat crosses between system and surroundings (q = 0), so Delta U = w_ad.`
+      },
+      {
+        id: `q3`, unit: `u6`, type: `mcq`,
+        q: `Delta U^ominus of combustion of methane is -X kJ mol^-1. The value of Delta H^ominus is:`,
+        opts: [`= Delta U^ominus`, `> Delta U^ominus`, `< Delta U^ominus`, `= 0`],
+        ans: 2,
+        explain: `CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l) has Delta n_g = 1 - 3 = -2 < 0, so Delta H^ominus < Delta U^ominus.`
+      },
+      {
+        id: `q4`, unit: `u6`, type: `mcq`,
+        q: `Which of the following is an intensive property?`,
+        opts: [`Volume`, `Mass`, `Enthalpy`, `Temperature`],
+        ans: 3,
+        explain: `Temperature does not depend on the amount of matter (cutting a box in half keeps T unchanged).`
+      },
+      {
+        id: `q5`, unit: `u6`, type: `blank`,
+        q: `Fill in the blank: The enthalpies of all elements in their standard reference states are ________.`,
+        acceptable: [`zero`, `0`],
+        displayAns: `zero (0)`,
+        explain: `By convention, Delta_f H^ominus of an element in its most stable reference state (C_graphite, H2, O2) is zero.`
+      },
+      {
+        id: `q6`, unit: `u6`, type: `blank`,
+        q: `Fill in the blank: The entropy of any pure crystalline substance approaches zero as temperature approaches ________.`,
+        acceptable: [`0 k`, `0k`, `absolute zero`, `0 kelvin`, `zero kelvin`],
+        displayAns: `absolute zero (0 K)`,
+        explain: `This is the Third Law of Thermodynamics.`
+      },
+      // Unit 8 (6)
+      {
+        id: `q7`, unit: `u8`, type: `mcq`,
+        q: `In 2Na(s) + H2(g) -> 2NaH(s), the oxidation number of hydrogen in NaH is:`,
+        opts: [`+1`, `0`, `-1`, `+2`],
+        ans: 2,
+        explain: `In binary metal hydrides (LiH, NaH, CaH2), hydrogen has an oxidation number of -1.`
+      },
+      {
+        id: `q8`, unit: `u8`, type: `mcq`,
+        q: `Which oxoanion of chlorine does NOT show a disproportionation reaction?`,
+        opts: [`ClO^-`, `ClO2^-`, `ClO3^-`, `ClO4^-`],
+        ans: 3,
+        explain: `In ClO4^-, chlorine is already in its maximum +7 state, so it cannot be oxidised further.`
+      },
+      {
+        id: `q9`, unit: `u8`, type: `mcq`,
+        q: `Using Stock notation, stannic chloride (SnCl4) is represented as:`,
+        opts: [`Sn(II)Cl4`, `Sn(IV)Cl4`, `Sn4Cl`, `Sn(I)Cl4`],
+        ans: 1,
+        explain: `Tin has oxidation state +4 in SnCl4, written as Roman numeral (IV) after Sn.`
+      },
+      {
+        id: `q10`, unit: `u8`, type: `mcq`,
+        q: `Which of the following reactions is NOT a redox reaction?`,
+        opts: [`2H2O -> 2H2 + O2`, `CaCO3 -> CaO + CO2`, `2KClO3 -> 2KCl + 3O2`, `C + O2 -> CO2`],
+        ans: 1,
+        explain: `In CaCO3 -> CaO + CO2, no element changes oxidation state (Ca +2, C +4, O -2 throughout).`
+      },
+      {
+        id: `q11`, unit: `u8`, type: `blank`,
+        q: `Fill in the blank: In peroxides such as H2O2, each oxygen atom has an oxidation number of ________.`,
+        acceptable: [`-1`, `minus 1`, `negative 1`],
+        displayAns: `-1`,
+        explain: `Because of the O-O single bond, oxygen in peroxides is -1 (and -1/2 in superoxides like KO2).`
+      },
+      {
+        id: `q12`, unit: `u8`, type: `blank`,
+        q: `Fill in the blank: In the Daniell cell, oxidation occurs at the negatively charged ________ electrode.`,
+        acceptable: [`zinc`, `zn`, `zinc anode`, `anode`],
+        displayAns: `Zinc (anode)`,
+        explain: `Remember LOAN: Left, Oxidation, Anode (Zn), Negative.`
+      },
+      // Unit 12 (6)
+      {
+        id: `q13`, unit: `u12`, type: `mcq`,
+        q: `In CH2=CH-CH2-CH2-C=CH (triple bond at end), the C2-C3 bond uses which hybrid orbitals?`,
+        opts: [`sp - sp2`, `sp - sp3`, `sp2 - sp3`, `sp3 - sp3`],
+        ans: 2,
+        explain: `C-2 is doubly bonded (sp2) and C-3 is singly bonded (sp3), forming an sp2 - sp3 sigma bond.`
+      },
+      {
+        id: `q14`, unit: `u12`, type: `mcq`,
+        q: `In Lassaigne's test for nitrogen, the Prussian blue colour is due to:`,
+        opts: [`Na4[Fe(CN)6]`, `Fe4[Fe(CN)6]3`, `Fe2[Fe(CN)6]`, `Fe3[Fe(CN)6]4`],
+        ans: 1,
+        explain: `Iron(III) hexacyanoferrate(II), Fe4[Fe(CN)6]3, produces the Prussian blue colour.`
+      },
+      {
+        id: `q15`, unit: `u12`, type: `mcq`,
+        q: `Which of the following carbocations is the MOST stable?`,
+        opts: [`(CH3)3C-CH2+`, `(CH3)3C+`, `CH3-CH2-CH2+`, `CH3-CH(+)-CH2-CH3`],
+        ans: 1,
+        explain: `(CH3)3C+ is a tertiary (3 deg) carbocation stabilised by 9 alpha C-H hyperconjugation bonds.`
+      },
+      {
+        id: `q16`, unit: `u12`, type: `mcq`,
+        q: `Which of the following represents the CORRECT IUPAC name?`,
+        opts: [`2-Dimethylpentane`, `2,4,7-Trimethyloctane`, `4-Chloro-2-methylpentane`, `But-3-yn-1-ol`],
+        ans: 3,
+        explain: `The -OH principal group gets the lowest locant 1 over the triple bond: But-3-yn-1-ol.`
+      },
+      {
+        id: `q17`, unit: `u12`, type: `blank`,
+        q: `Fill in the blank: The first organic compound synthesised from ammonium cyanate by F. Wohler was ________.`,
+        acceptable: [`urea`],
+        displayAns: `Urea`,
+        explain: `NH4CNO --heat--> NH2CONH2 (urea), disproving the vital force theory in 1828.`
+      },
+      {
+        id: `q18`, unit: `u12`, type: `blank`,
+        q: `Fill in the blank: When both N and S are present, Lassaigne's test gives a ________ colour with Fe3+.`,
+        acceptable: [`blood red`, `blood-red`, `red`],
+        displayAns: `Blood red`,
+        explain: `NaSCN forms [Fe(SCN)]^2+, which has a characteristic blood red colour.`
+      },
+      // Unit 13 (6)
+      {
+        id: `q19`, unit: `u13`, type: `mcq`,
+        q: `Which conformation of ethane has maximum stability and least torsional strain?`,
+        opts: [`Eclipsed`, `Skew`, `Staggered`, `Planar`],
+        ans: 2,
+        explain: `Staggered conformation keeps C-H bond electron clouds farthest apart (60 deg dihedral angle).`
+      },
+      {
+        id: `q20`, unit: `u13`, type: `mcq`,
+        q: `Conversion of an alkyne to a trans-alkene is achieved using:`,
+        opts: [`Lindlar's catalyst`, `H2 / Ni`, `Na in liquid NH3`, `Alcoholic KOH`],
+        ans: 2,
+        explain: `Na in liquid NH3 yields trans-alkenes, whereas Lindlar's catalyst yields cis-alkenes.`
+      },
+      {
+        id: `q21`, unit: `u13`, type: `mcq`,
+        q: `Passing ethyne through a red-hot iron tube at 873 K produces:`,
+        opts: [`Polyacetylene`, `Ethanal`, `Benzene`, `Cyclohexane`],
+        ans: 2,
+        explain: `Cyclic polymerisation of 3 molecules of ethyne at 873 K gives benzene (C6H6).`
+      },
+      {
+        id: `q22`, unit: `u13`, type: `mcq`,
+        q: `Which group is meta-directing on a benzene ring?`,
+        opts: [`-OH`, `-CH3`, `-Cl`, `-NO2`],
+        ans: 3,
+        explain: `-NO2 is strongly electron-withdrawing (-R, -I) and directs incoming electrophiles to the meta position.`
+      },
+      {
+        id: `q23`, unit: `u13`, type: `blank`,
+        q: `Fill in the blank: The uniform C-C bond length in benzene due to resonance is ________ pm.`,
+        acceptable: [`139`, `139 pm`],
+        displayAns: `139`,
+        explain: `All six C-C bonds in benzene are equivalent at 139 pm (between single 154 pm and double 134 pm).`
+      },
+      {
+        id: `q24`, unit: `u13`, type: `blank`,
+        q: `Fill in the blank: Cold dilute aqueous KMnO4 used to test unsaturation is called ________ reagent.`,
+        acceptable: [`baeyer`, `baeyer's`, `baeyers`],
+        displayAns: `Baeyer's`,
+        explain: `Alkenes decolourise cold dilute KMnO4 (Baeyer's reagent) at 273 K to form vicinal glycols.`
+      }
+    ];
+
+    var FLASHCARDS = [
+      { front: `Unit 6: What are the IUPAC sign rules for q and w?`, back: `+q = heat absorbed by system; +w = work done ON system (compression); -w = work done BY system (expansion). Delta U = q + w.` },
+      { front: `Unit 6: When is an endothermic process (Delta H > 0) spontaneous?`, back: `When Delta S > 0 and temperature is high enough that T*Delta S > Delta H (making Delta G < 0).` },
+      { front: `Unit 8: List the 4 oxygen oxidation number exceptions.`, back: `Peroxides (H2O2) = -1; Superoxides (KO2) = -1/2; OF2 = +2; O2F2 = +1.` },
+      { front: `Unit 8: How do you balance a redox equation in basic medium?`, back: `Balance like acidic (H2O for O, H+ for H), then add equal OH- to BOTH sides to turn H+ into H2O.` },
+      { front: `Unit 12: Which N compounds fail Kjeldahl's method?`, back: `Nitro (-NO2), azo (-N=N-), and ring nitrogen (e.g., pyridine). Use Dumas method instead.` },
+      { front: `Unit 12: Order the 3 purification choices: Camphor, Glycerol, Aniline+Water.`, back: `Camphor = Sublimation; Glycerol from spent-lye = Reduced pressure distillation; Aniline+Water = Steam distillation.` },
+      { front: `Unit 13: Why are terminal alkynes acidic while alkanes are not?`, back: `sp hybrid carbon has 50% s-character (vs 25% in sp3), pulling C-H bonding electrons closer so H+ leaves easily.` },
+      { front: `Unit 13: What are the 3 conditions of Huckel's Aromaticity Rule?`, back: `(1) Planar ring, (2) Complete conjugation of pi-electrons, (3) (4n + 2) pi electrons where n = 0, 1, 2...` }
+    ];
+
+    // =========================================================================
+    // UNIT 6 INTERACTIVE GIBBS LAB
+    // =========================================================================
+    function updateThermoLab() {
+      var dhEl = document.getElementById(`thermo-dh-num`);
+      var dsEl = document.getElementById(`thermo-ds-num`);
+      var tEl = document.getElementById(`thermo-t-num`);
+      var outEl = document.getElementById(`thermo-dg-out`);
+      var chipEl = document.getElementById(`thermo-verdict-chip`);
+      var cardEl = document.getElementById(`thermo-result-card`);
+      var mathEl = document.getElementById(`thermo-math-steps`);
+      if (!dhEl || !dsEl || !tEl || !outEl || !chipEl || !cardEl || !mathEl) return;
+
+      var dh = parseFloat(dhEl.value);
+      var dsJ = parseFloat(dsEl.value);
+      var temp = parseFloat(tEl.value);
+      if (isNaN(dh)) dh = 0;
+      if (isNaN(dsJ)) dsJ = 0;
+      if (isNaN(temp) || temp < 1) temp = 1;
+
+      var dsKj = dsJ * 0.001;
+      var dg = dh - (temp * dsKj);
+      var tCross = dsKj !== 0 ? (dh / dsKj) : null;
+
+      outEl.innerHTML = `${dg.toFixed(2)} kJ mol<sup>&minus;1</sup>`;
+      if (dg < -0.05) {
+        cardEl.setAttribute(`data-status`, `ok`);
+        chipEl.setAttribute(`data-status`, ``);
+        chipEl.textContent = `Spontaneous (Delta G < 0)`;
+      } else if (dg > 0.05) {
+        cardEl.setAttribute(`data-status`, `alert`);
+        chipEl.setAttribute(`data-status`, `alert`);
+        chipEl.textContent = `Non-Spontaneous (Delta G > 0)`;
+      } else {
+        cardEl.setAttribute(`data-status`, `info`);
+        chipEl.setAttribute(`data-status`, `info`);
+        chipEl.textContent = `At Equilibrium (Delta G = 0)`;
+      }
+
+      var crossMsg = ``;
+      if (tCross !== null && tCross > 0) {
+        crossMsg = ` | Crossover T = ${tCross.toFixed(0)} K`;
+      }
+      mathEl.textContent = `Delta S = ${dsJ} J = ${dsKj.toFixed(3)} kJ/K  =>  Delta G = ${dh.toFixed(1)} - (${temp} x ${dsKj.toFixed(3)}) = ${dg.toFixed(2)} kJ/mol${crossMsg}`;
+    }
+
+    function syncDhFromSlider(val) {
+      var el = document.getElementById(`thermo-dh-num`);
+      if (el) el.value = val;
+      updateThermoLab();
+    }
+    function syncDhFromNumber(val) {
+      var el = document.getElementById(`thermo-dh-slider`);
+      if (el) el.value = Math.max(-500, Math.min(500, parseFloat(val) || 0));
+      updateThermoLab();
+    }
+    function syncDsFromSlider(val) {
+      var el = document.getElementById(`thermo-ds-num`);
+      if (el) el.value = val;
+      updateThermoLab();
+    }
+    function syncDsFromNumber(val) {
+      var el = document.getElementById(`thermo-ds-slider`);
+      if (el) el.value = Math.max(-300, Math.min(300, parseFloat(val) || 0));
+      updateThermoLab();
+    }
+    function syncTFromSlider(val) {
+      var el = document.getElementById(`thermo-t-num`);
+      if (el) el.value = val;
+      updateThermoLab();
+    }
+    function syncTFromNumber(val) {
+      var el = document.getElementById(`thermo-t-slider`);
+      if (el) el.value = Math.max(100, Math.min(3000, parseFloat(val) || 298));
+      updateThermoLab();
+    }
+    function loadThermoPreset(dh, ds, t) {
+      var dhNum = document.getElementById(`thermo-dh-num`);
+      var dhSld = document.getElementById(`thermo-dh-slider`);
+      var dsNum = document.getElementById(`thermo-ds-num`);
+      var dsSld = document.getElementById(`thermo-ds-slider`);
+      var tNum = document.getElementById(`thermo-t-num`);
+      var tSld = document.getElementById(`thermo-t-slider`);
+      if (dhNum) dhNum.value = dh;
+      if (dhSld) dhSld.value = dh;
+      if (dsNum) dsNum.value = ds;
+      if (dsSld) dsSld.value = ds;
+      if (tNum) tNum.value = t;
+      if (tSld) tSld.value = t;
+      updateThermoLab();
+    }
+
+    // =========================================================================
+    // UNIT 8 INTERACTIVE O.N. EXPLORER & BALANCER
+    // =========================================================================
+    function selectOnCompound(key, btn) {
+      var data = ON_COMPOUNDS[key];
+      if (!data) return;
+      var container = document.getElementById(`on-compound-btns`);
+      if (container) {
+        var btns = container.querySelectorAll(`button`);
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove(`is-active`);
+      }
+      if (btn) btn.classList.add(`is-active`);
+
+      var card = document.getElementById(`on-detail-card`);
+      var title = document.getElementById(`on-title`);
+      var badge = document.getElementById(`on-badge`);
+      var calc = document.getElementById(`on-calc`);
+      var note = document.getElementById(`on-note`);
+      if (card) card.setAttribute(`data-status`, data.status);
+      if (title) title.textContent = data.title;
+      if (badge) {
+        badge.innerHTML = data.badge;
+        badge.setAttribute(`data-status`, data.status === `ok` ? `` : data.status);
+      }
+      if (calc) calc.textContent = data.calc;
+      if (note) note.textContent = data.note;
+    }
+
+    function renderBalancer() {
+      var steps = BALANCER_DATA[balancerMode] || BALANCER_DATA.acidic;
+      if (balancerStepIdx < 0) balancerStepIdx = 0;
+      if (balancerStepIdx >= steps.length) balancerStepIdx = steps.length - 1;
+      var step = steps[balancerStepIdx];
+
+      var chip = document.getElementById(`bal-step-chip`);
+      var title = document.getElementById(`bal-step-title`);
+      var eq = document.getElementById(`bal-step-eq`);
+      var exp = document.getElementById(`bal-step-explain`);
+      if (chip) chip.textContent = `Step ${balancerStepIdx + 1} of ${steps.length}`;
+      if (title) title.textContent = step.title;
+      if (eq) eq.textContent = step.eq;
+      if (exp) exp.textContent = step.explain;
+    }
+
+    function setBalancerMode(mode) {
+      balancerMode = mode;
+      balancerStepIdx = 0;
+      var bA = document.getElementById(`bal-mode-acidic`);
+      var bB = document.getElementById(`bal-mode-basic`);
+      if (bA) bA.classList.toggle(`is-active`, mode === `acidic`);
+      if (bB) bB.classList.toggle(`is-active`, mode === `basic`);
+      renderBalancer();
+    }
+
+    function stepBalancer(delta) {
+      var steps = BALANCER_DATA[balancerMode] || BALANCER_DATA.acidic;
+      balancerStepIdx = Math.max(0, Math.min(steps.length - 1, balancerStepIdx + delta));
+      renderBalancer();
+    }
+
+    // =========================================================================
+    // UNIT 12 & UNIT 13 INTERACTIVE MATCHERS
+    // =========================================================================
+    function selectLabTest(key, btn) {
+      var data = LAB_TESTS[key];
+      if (!data) return;
+      if (btn && btn.parentElement) {
+        var btns = btn.parentElement.querySelectorAll(`button`);
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove(`is-active`);
+        btn.classList.add(`is-active`);
+      }
+      var card = document.getElementById(`lab-test-card`);
+      var title = document.getElementById(`lab-test-title`);
+      var badge = document.getElementById(`lab-test-badge`);
+      var eq = document.getElementById(`lab-test-eq`);
+      var note = document.getElementById(`lab-test-note`);
+      if (card) card.setAttribute(`data-status`, data.status);
+      if (title) title.textContent = data.title;
+      if (badge) {
+        badge.textContent = data.badge;
+        badge.setAttribute(`data-status`, data.status === `ok` ? `` : data.status);
+      }
+      if (eq) eq.textContent = data.eq;
+      if (note) note.textContent = data.note;
+    }
+
+    function selectHydroRxn(key, btn) {
+      var data = HYDRO_RXNS[key];
+      if (!data) return;
+      if (btn && btn.parentElement) {
+        var btns = btn.parentElement.querySelectorAll(`button`);
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove(`is-active`);
+        btn.classList.add(`is-active`);
+      }
+      var card = document.getElementById(`hydro-rxn-card`);
+      var title = document.getElementById(`hydro-rxn-title`);
+      var badge = document.getElementById(`hydro-rxn-badge`);
+      var eq = document.getElementById(`hydro-rxn-eq`);
+      var note = document.getElementById(`hydro-rxn-note`);
+      if (card) card.setAttribute(`data-status`, data.status);
+      if (title) title.textContent = data.title;
+      if (badge) {
+        badge.textContent = data.badge;
+        badge.setAttribute(`data-status`, data.status === `ok` ? `` : data.status);
+      }
+      if (eq) eq.textContent = data.eq;
+      if (note) note.textContent = data.note;
+    }
+
+    // =========================================================================
+    // CHECKLISTS & READINESS METER
+    // =========================================================================
+    function toggleTopic(checkbox) {
+      var key = checkbox.getAttribute(`data-topic`);
+      if (!key) return;
+      appState.topics[key] = !!checkbox.checked;
+      var label = checkbox.closest(`.check-item`);
+      if (label) label.classList.toggle(`is-done`, !!checkbox.checked);
+      updateReadinessUI();
+      persistState();
+    }
+
+    function toggleGhStep(checkbox) {
+      var key = checkbox.getAttribute(`data-gh`);
+      if (!key) return;
+      appState.ghSteps[key] = !!checkbox.checked;
+      var label = checkbox.closest(`.check-item`);
+      if (label) label.classList.toggle(`is-done`, !!checkbox.checked);
+      persistState();
+    }
+
+    function updateReadinessUI() {
+      var topicCount = 0;
+      var topicKeys = Object.keys(appState.topics);
+      for (var i = 0; i < topicKeys.length; i++) {
+        if (appState.topics[topicKeys[i]]) topicCount++;
+      }
+
+      var quizCorrect = 0;
+      var quizAttempted = 0;
+      for (var j = 0; j < QUIZ_QUESTIONS.length; j++) {
+        var q = QUIZ_QUESTIONS[j];
+        var ansObj = appState.quizAnswers[q.id];
+        if (ansObj && ansObj.attempted) {
+          quizAttempted++;
+          if (ansObj.correct) quizCorrect++;
+        }
+      }
+
+      // Weighted readiness: 50% from 16 core checkpoints + 50% from 24 KSEAB questions
+      var topicPct = (topicCount / 16) * 50;
+      var quizPct = (quizCorrect / QUIZ_QUESTIONS.length) * 50;
+      var totalPct = Math.round(topicPct + quizPct);
+
+      var kpiTopics = document.getElementById(`kpi-topics-val`);
+      var kpiTopicCard = document.getElementById(`kpi-card-topics`);
+      var kpiQuiz = document.getElementById(`kpi-quiz-val`);
+      var kpiQuizCap = document.getElementById(`kpi-quiz-caption`);
+      var kpiQuizCard = document.getElementById(`kpi-card-quiz`);
+      var kpiRead = document.getElementById(`kpi-readiness-val`);
+      var kpiChip = document.getElementById(`kpi-readiness-chip`);
+      var kpiReadCard = document.getElementById(`kpi-card-readiness`);
+      var arenaChip = document.getElementById(`arena-score-chip`);
+      var mentorMsg = document.getElementById(`mentor-status-msg`);
+
+      if (kpiTopics) kpiTopics.textContent = `${topicCount} / 16`;
+      if (kpiTopicCard) kpiTopicCard.setAttribute(`data-status`, topicCount >= 8 ? `ok` : `info`);
+      if (kpiQuiz) kpiQuiz.textContent = `${quizCorrect} / 24`;
+      if (kpiQuizCap) kpiQuizCap.textContent = `${quizAttempted} attempted so far`;
+      if (kpiQuizCard) kpiQuizCard.setAttribute(`data-status`, quizCorrect >= 12 ? `ok` : `info`);
+      if (arenaChip) arenaChip.textContent = `${quizCorrect} / 24 Correct`;
+      if (kpiRead) kpiRead.textContent = `${totalPct}%`;
+
+      if (kpiChip && kpiReadCard && mentorMsg) {
+        if (totalPct >= 60) {
+          kpiReadCard.setAttribute(`data-status`, `ok`);
+          kpiChip.setAttribute(`data-status`, ``);
+          kpiChip.textContent = `First Class Pace (60%+)`;
+          mentorMsg.textContent = `Strong momentum! Review the 5-mark numerical steps once more and you are well past Second Class.`;
+        } else if (totalPct >= 45) {
+          kpiReadCard.setAttribute(`data-status`, `ok`);
+          kpiChip.setAttribute(`data-status`, ``);
+          kpiChip.textContent = `Second Class Zone (45-59%)`;
+          mentorMsg.textContent = `Right inside your Second Class target band! Add one more 5-mark diagram to lock it in.`;
+        } else if (totalPct >= 35) {
+          kpiReadCard.setAttribute(`data-status`, `info`);
+          kpiChip.setAttribute(`data-status`, `info`);
+          kpiChip.textContent = `Pass Zone Cleared (35%+)`;
+          mentorMsg.textContent = `You have crossed the 35% Pass mark! Keep going to step into the 45-59% Second Class band.`;
+        } else {
+          kpiReadCard.setAttribute(`data-status`, `info`);
+          kpiChip.setAttribute(`data-status`, `info`);
+          kpiChip.textContent = `Building Base (<35%)`;
+          mentorMsg.textContent = `Check off high-yield topics and solve Part-A questions to cross the 35% Pass threshold.`;
+        }
+      }
+
+      // Update SVG readiness meter
+      var svgBar = document.getElementById(`readiness-svg-bar`);
+      var svgDot = document.getElementById(`readiness-svg-dot`);
+      var svgLabel = document.getElementById(`readiness-svg-label`);
+      var barW = Math.round((totalPct / 100) * 660);
+      var dotX = 20 + barW;
+      var barColor = totalPct >= 45 ? `var(--tertiary)` : `var(--primary)`;
+
+      if (svgBar) {
+        svgBar.setAttribute(`width`, String(barW));
+        svgBar.setAttribute(`fill`, barColor);
+      }
+      if (svgDot) {
+        svgDot.setAttribute(`cx`, String(dotX));
+        svgDot.setAttribute(`fill`, barColor);
+      }
+      if (svgLabel) {
+        svgLabel.textContent = `Current: ${totalPct}%`;
+        var labelX = Math.max(48, Math.min(620, dotX));
+        svgLabel.setAttribute(`x`, String(labelX));
+        svgLabel.setAttribute(`text-anchor`, `middle`);
+      }
+    }
+
+    // =========================================================================
+    // KSEAB PRACTICE ARENA & FLASHCARDS
+    // =========================================================================
+    function renderQuiz() {
+      var container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      var html = ``;
+      var letters = [`(a)`, `(b)`, `(c)`, `(d)`];
+
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        var q = QUIZ_QUESTIONS[i];
+        if (activeQuizFilter !== `all` && q.unit !== activeQuizFilter) continue;
+
+        var saved = appState.quizAnswers[q.id] || {};
+        var resultAttr = ``;
+        if (saved.attempted) {
+          resultAttr = saved.correct ? ` data-result="correct"` : ` data-result="wrong"`;
+        }
+
+        var unitName = q.unit === `u6` ? `Unit 6` : (q.unit === `u8` ? `Unit 8` : (q.unit === `u12` ? `Unit 12` : `Unit 13`));
+        html += `<article class="quiz-card" id="card-${q.id}"${resultAttr}>`;
+        html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">`;
+        html += `<span class="label-text">${unitName} &middot; ${q.type === `mcq` ? `1-Mark MCQ` : `1-Mark Fill in the Blank`}</span>`;
+        if (saved.attempted) {
+          html += saved.correct
+            ? `<span class="chip">Correct (+1)</span>`
+            : `<span class="chip" data-status="alert">Review Answer</span>`;
+        }
+        html += `</div>`;
+        html += `<div style="font-weight:700; color:var(--on-surface);">${i + 1}. ${q.q}</div>`;
+
+        if (q.type === `mcq`) {
+          html += `<div class="option-grid">`;
+          for (var j = 0; j < q.opts.length; j++) {
+            var cls = `option-btn`;
+            if (saved.attempted) {
+              if (j === q.ans) cls += ` is-correct`;
+              else if (saved.selected === j && !saved.correct) cls += ` is-wrong`;
+            }
+            html += `<button type="button" class="${cls}" onclick="answerMcq('${q.id}', ${j})">${letters[j]} ${q.opts[j]}</button>`;
+          }
+          html += `</div>`;
+        } else {
+          var valAttr = saved.text ? saved.text.replace(/"/g, `&quot;`) : ``;
+          html += `<div class="control-row">`;
+          html += `<div class="field-group" style="flex:1 1 240px;">`;
+          html += `<label class="field-label" for="blank-${q.id}">Your Answer</label>`;
+          html += `<input type="text" class="input" id="blank-${q.id}" value="${valAttr}">`;
+          html += `</div>`;
+          html += `<button type="button" class="btn btn-primary btn-sm" onclick="checkBlank('${q.id}')">Check Answer</button>`;
+          html += `</div>`;
+        }
+
+        if (saved.attempted) {
+          var prefix = q.type === `blank` ? `Answer: ${q.displayAns}. ` : ``;
+          html += `<div class="callout" data-status="${saved.correct ? `ok` : `alert`}">${prefix}${q.explain}</div>`;
+        }
+        html += `</article>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function filterQuiz(unit, btn) {
+      activeQuizFilter = unit;
+      if (btn && btn.parentElement) {
+        var btns = btn.parentElement.querySelectorAll(`button`);
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove(`is-active`);
+        btn.classList.add(`is-active`);
+      }
+      renderQuiz();
+    }
+
+    function answerMcq(qid, idx) {
+      var qObj = null;
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (QUIZ_QUESTIONS[i].id === qid) { qObj = QUIZ_QUESTIONS[i]; break; }
+      }
+      if (!qObj) return;
+      appState.quizAnswers[qid] = {
+        attempted: true,
+        selected: idx,
+        correct: idx === qObj.ans
+      };
+      renderQuiz();
+      updateReadinessUI();
+      persistState();
+    }
+
+    function checkBlank(qid) {
+      var qObj = null;
+      for (var i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (QUIZ_QUESTIONS[i].id === qid) { qObj = QUIZ_QUESTIONS[i]; break; }
+      }
+      var inputEl = document.getElementById(`blank-${qid}`);
+      if (!qObj || !inputEl) return;
+      var raw = inputEl.value.trim();
+      var norm = raw.toLowerCase().replace(/\s+/g, ` `);
+      var ok = false;
+      for (var j = 0; j < qObj.acceptable.length; j++) {
+        if (norm === qObj.acceptable[j] || (norm.length >= 3 && norm.indexOf(qObj.acceptable[j]) !== -1)) {
+          ok = true;
+          break;
+        }
+      }
+      appState.quizAnswers[qid] = {
+        attempted: true,
+        text: raw,
+        correct: ok
+      };
+      renderQuiz();
+      updateReadinessUI();
+      persistState();
+    }
+
+    function renderFlashcards() {
+      var grid = document.getElementById(`flashcards-grid`);
+      if (!grid) return;
+      var html = ``;
+      for (var i = 0; i < FLASHCARDS.length; i++) {
+        var fc = FLASHCARDS[i];
+        html += `<button type="button" class="flashcard" onclick="toggleFlashcard(this)" aria-expanded="false">`;
+        html += `<span class="label-text">Tap to reveal answer</span>`;
+        html += `<strong style="font-family:var(--font-headline); font-size:1.02rem; color:var(--on-surface);">${fc.front}</strong>`;
+        html += `<div class="flashcard-back">${fc.back}</div>`;
+        html += `</button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function toggleFlashcard(btn) {
+      var flipped = btn.classList.toggle(`is-flipped`);
+      btn.setAttribute(`aria-expanded`, flipped ? `true` : `false`);
+    }
+
+    // =========================================================================
+    // REVISION VIDEOS & STUDIO FILES HUB
+    // =========================================================================
+    function renderVideoSlots() {
+      var grid = document.getElementById(`video-slots-grid`);
+      if (!grid) return;
+      var html = ``;
+      for (var i = 0; i < appState.videos.length; i++) {
+        var v = appState.videos[i];
+        html += `<article class="status-card" data-status="${v.uploaded ? `ok` : `info`}" style="display:grid; gap:var(--space-sm);">`;
+        html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">`;
+        html += `<span class="label-text">${v.unit}</span>`;
+        html += `<span class="chip" data-status="${v.uploaded ? `` : `info`}">${v.uploaded ? `Ready in GitHub Repo` : `Slot Ready`}</span>`;
+        html += `</div>`;
+
+        html += `<div class="field-group">`;
+        html += `<label class="field-label" for="vtitle-${v.id}">Revision Video Title</label>`;
+        html += `<input type="text" class="input" id="vtitle-${v.id}" value="${escapeAttr(v.title)}" onchange="updateVideoMeta('${v.id}', 'title', this.value)">`;
+        html += `</div>`;
+
+        html += `<div class="media-box" id="vbox-${v.id}">`;
+        html += `<div style="font-weight:700; color:var(--on-surface);">No video loaded yet</div>`;
+        html += `<div style="font-size:0.9rem; color:var(--on-surface-variant);">Select a local .mp4/.webm file below or load <span class="chem-inline">${escapeHtml(v.path)}</span> when hosted on GitHub.</div>`;
+        html += `</div>`;
+        html += `<video controls class="studio-video hidden" id="vplayer-${v.id}"></video>`;
+
+        html += `<div class="field-group">`;
+        html += `<label class="field-label" for="vpath-${v.id}">Relative Repo Path (for GitHub Pages)</label>`;
+        html += `<input type="text" class="input mono" id="vpath-${v.id}" value="${escapeAttr(v.path)}" onchange="updateVideoMeta('${v.id}', 'path', this.value)">`;
+        html += `</div>`;
+
+        html += `<div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); align-items:center;">`;
+        html += `<label class="btn btn-secondary btn-sm" for="vfile-${v.id}">Preview Local Video</label>`;
+        html += `<input type="file" accept="video/*" id="vfile-${v.id}" class="hidden" onchange="previewLocalVideo('${v.id}', this)">`;
+        html += `<button type="button" class="btn btn-ghost btn-sm" onclick="loadRepoVideo('${v.id}')">Load Repo Path</button>`;
+        html += `</div>`;
+
+        html += `<label class="check-item" style="margin-top:var(--space-xs);">`;
+        html += `<input type="checkbox" ${v.uploaded ? `checked` : ``} onchange="toggleVideoUploaded('${v.id}', this.checked)">`;
+        html += `<span>Placed in GitHub <span class="chem-inline">videos/</span> folder</span>`;
+        html += `</label>`;
+
+        html += `</article>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function updateVideoMeta(id, field, val) {
+      for (var i = 0; i < appState.videos.length; i++) {
+        if (appState.videos[i].id === id) {
+          appState.videos[i][field] = val;
+          break;
+        }
+      }
+      persistState();
+    }
+
+    function toggleVideoUploaded(id, checked) {
+      for (var i = 0; i < appState.videos.length; i++) {
+        if (appState.videos[i].id === id) {
+          appState.videos[i].uploaded = !!checked;
+          break;
+        }
+      }
+      renderVideoSlots();
+      persistState();
+    }
+
+    function previewLocalVideo(id, inputEl) {
+      if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+      var file = inputEl.files[0];
+      var player = document.getElementById(`vplayer-${id}`);
+      var box = document.getElementById(`vbox-${id}`);
+      if (!player || !box) return;
+      player.src = URL.createObjectURL(file);
+      player.classList.remove(`hidden`);
+      box.classList.add(`hidden`);
+    }
+
+    function loadRepoVideo(id) {
+      var pathEl = document.getElementById(`vpath-${id}`);
+      var player = document.getElementById(`vplayer-${id}`);
+      var box = document.getElementById(`vbox-${id}`);
+      if (!pathEl || !player || !box) return;
+      var src = pathEl.value.trim();
+      if (!src) return;
+      player.src = src;
+      player.classList.remove(`hidden`);
+      box.classList.add(`hidden`);
+    }
+
+    function renderStudioFiles() {
+      var grid = document.getElementById(`studio-files-grid`);
+      if (!grid) return;
+      var html = ``;
+      for (var i = 0; i < appState.studioFiles.length; i++) {
+        var f = appState.studioFiles[i];
+        var isAudio = f.type.toLowerCase().indexOf(`audio`) !== -1;
+        html += `<article class="status-card" data-status="${f.ready ? `ok` : `info`}" style="display:grid; gap:var(--space-sm);">`;
+        html += `<div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs); flex-wrap:wrap;">`;
+        html += `<span class="chip" data-status="info">${escapeHtml(f.type)}</span>`;
+        html += `<span class="label-text">${escapeHtml(f.unit)}</span>`;
+        html += `</div>`;
+        html += `<strong style="font-family:var(--font-headline); font-size:1.05rem;">${escapeHtml(f.title)}</strong>`;
+
+        html += `<div class="field-group">`;
+        html += `<label class="field-label" for="spath-${f.id}">Relative File Link</label>`;
+        html += `<input type="text" class="input mono" id="spath-${f.id}" value="${escapeAttr(f.path)}" onchange="updateStudioPath('${f.id}', this.value)">`;
+        html += `</div>`;
+
+        if (isAudio) {
+          html += `<audio controls class="studio-audio hidden" id="saudio-${f.id}"></audio>`;
+        }
+
+        html += `<div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); align-items:center;">`;
+        html += `<a class="btn btn-secondary btn-sm" href="${escapeAttr(f.path)}" download style="text-decoration:none;">Open / Download File</a>`;
+        if (isAudio) {
+          html += `<label class="btn btn-ghost btn-sm" for="saudiofile-${f.id}">Preview Local Audio</label>`;
+          html += `<input type="file" accept="audio/*" id="saudiofile-${f.id}" class="hidden" onchange="previewLocalAudio('${f.id}', this)">`;
+        }
+        html += `<button type="button" class="btn btn-ghost btn-sm" onclick="removeStudioFile('${f.id}')">Remove</button>`;
+        html += `</div>`;
+
+        html += `<label class="check-item">`;
+        html += `<input type="checkbox" ${f.ready ? `checked` : ``} onchange="toggleStudioReady('${f.id}', this.checked)">`;
+        html += `<span>Added to GitHub <span class="chem-inline">studio/</span> folder</span>`;
+        html += `</label>`;
+        html += `</article>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function updateStudioPath(id, val) {
+      for (var i = 0; i < appState.studioFiles.length; i++) {
+        if (appState.studioFiles[i].id === id) {
+          appState.studioFiles[i].path = val.trim();
+          break;
+        }
+      }
+      renderStudioFiles();
+      persistState();
+    }
+
+    function toggleStudioReady(id, checked) {
+      for (var i = 0; i < appState.studioFiles.length; i++) {
+        if (appState.studioFiles[i].id === id) {
+          appState.studioFiles[i].ready = !!checked;
+          break;
+        }
+      }
+      renderStudioFiles();
+      persistState();
+    }
+
+    function previewLocalAudio(id, inputEl) {
+      if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+      var audioEl = document.getElementById(`saudio-${id}`);
+      if (!audioEl) return;
+      audioEl.src = URL.createObjectURL(inputEl.files[0]);
+      audioEl.classList.remove(`hidden`);
+    }
+
+    function addStudioFile() {
+      var titleEl = document.getElementById(`new-studio-title`);
+      var unitEl = document.getElementById(`new-studio-unit`);
+      var typeEl = document.getElementById(`new-studio-type`);
+      var pathEl = document.getElementById(`new-studio-path`);
+      var msgEl = document.getElementById(`studio-form-msg`);
+      if (!titleEl || !unitEl || !typeEl || !pathEl) return;
+
+      var title = titleEl.value.trim();
+      var path = pathEl.value.trim();
+      if (!title || !path) {
+        if (msgEl) msgEl.textContent = `Please enter both a file title and a relative path like ./studio/notes.pdf.`;
+        return;
+      }
+      // Keep relative path safe (no external protocol)
+      if (/^https?:/i.test(path)) {
+        if (msgEl) msgEl.textContent = `Use a relative repo path (such as ./studio/my-file.pdf) so your GitHub repo stays self-contained.`;
+        return;
+      }
+
+      appState.studioFiles.push({
+        id: `s-${Date.now()}`,
+        title: title,
+        unit: unitEl.value,
+        type: typeEl.value,
+        path: path,
+        ready: false
+      });
+      titleEl.value = ``;
+      pathEl.value = `./studio/`;
+      if (msgEl) msgEl.textContent = `Added "${title}" to your Studio downloads list.`;
+      renderStudioFiles();
+      persistState();
+    }
+
+    function removeStudioFile(id) {
+      var next = [];
+      for (var i = 0; i < appState.studioFiles.length; i++) {
+        if (appState.studioFiles[i].id !== id) next.push(appState.studioFiles[i]);
+      }
+      appState.studioFiles = next;
+      renderStudioFiles();
+      persistState();
+    }
+
+    // =========================================================================
+    // EXPORT & TWO-STEP RESET (No confirm/alert)
+    // =========================================================================
+    function exportProgressReport() {
+      var topicCount = 0;
+      var tKeys = Object.keys(appState.topics);
+      for (var i = 0; i < tKeys.length; i++) {
+        if (appState.topics[tKeys[i]]) topicCount++;
+      }
+      var quizCorrect = 0;
+      for (var j = 0; j < QUIZ_QUESTIONS.length; j++) {
+        var a = appState.quizAnswers[QUIZ_QUESTIONS[j].id];
+        if (a && a.correct) quizCorrect++;
+      }
+      var pct = Math.round(((topicCount / 16) * 50) + ((quizCorrect / 24) * 50));
+      var lines = [
+        `1st PUC Chemistry — Pass & Second Class Progress Summary`,
+        `=======================================================`,
+        `High-Yield Topics Checked: ${topicCount} / 16`,
+        `KSEAB Practice Arena Score: ${quizCorrect} / 24`,
+        `Projected Readiness: ${pct}% (Pass = 35%+, Second Class = 45-59%+)`,
+        ``,
+        `Studio & Video Files Configured:`
+      ];
+      for (var k = 0; k < appState.videos.length; k++) {
+        lines.push(`- Video [${appState.videos[k].unit}]: ${appState.videos[k].title} (${appState.videos[k].path})`);
+      }
+      for (var m = 0; m < appState.studioFiles.length; m++) {
+        lines.push(`- Studio [${appState.studioFiles[m].type}]: ${appState.studioFiles[m].title} (${appState.studioFiles[m].path})`);
+      }
+      var content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `puc1-chemistry-progress.txt`
+        });
+      } else {
+        var blob = new Blob([content], { type: `text/plain` });
+        var url = URL.createObjectURL(blob);
+        var aEl = document.createElement(`a`);
+        aEl.href = url;
+        aEl.download = `puc1-chemistry-progress.txt`;
+        document.body.appendChild(aEl);
+        aEl.click();
+        document.body.removeChild(aEl);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState.topics = {};
+      appState.quizAnswers = {};
+      appState.ghSteps = {};
+      applyChecklistState();
+      renderQuiz();
+      updateReadinessUI();
+      persistState();
+    }
+
+    function applyChecklistState() {
+      var topicChecks = document.querySelectorAll(`.topic-check`);
+      for (var i = 0; i < topicChecks.length; i++) {
+        var cb = topicChecks[i];
+        var key = cb.getAttribute(`data-topic`);
+        var val = !!appState.topics[key];
+        cb.checked = val;
+        var label = cb.closest(`.check-item`);
+        if (label) label.classList.toggle(`is-done`, val);
+      }
+      var ghChecks = document.querySelectorAll(`.gh-check`);
+      for (var j = 0; j < ghChecks.length; j++) {
+        var gcb = ghChecks[j];
+        var gkey = gcb.getAttribute(`data-gh`);
+        var gval = !!appState.ghSteps[gkey];
+        gcb.checked = gval;
+        var glabel = gcb.closest(`.check-item`);
+        if (glabel) glabel.classList.toggle(`is-done`, gval);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, `&quot;`);
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.topics) appState.topics = saved.topics;
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+            if (saved.ghSteps) appState.ghSteps = saved.ghSteps;
+            if (Array.isArray(saved.videos) && saved.videos.length > 0) appState.videos = saved.videos;
+            if (Array.isArray(saved.studioFiles)) appState.studioFiles = saved.studioFiles;
+          }
+        } catch (e) {}
+      }
+
+      applyChecklistState();
+      updateThermoLab();
+      renderBalancer();
+      renderQuiz();
+      renderFlashcards();
+      renderVideoSlots();
+      renderStudioFiles();
+      updateReadinessUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
